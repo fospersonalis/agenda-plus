@@ -127,7 +127,7 @@ function openForm(type, id, presets) {
     const tp = o.type || presets.type || "corrente";
     const ehCartao = tp === "cartao";
     const cur = o.currency || presets.currency || "BRL";
-    const cor = o.color || presets.color || (ehCartao ? "#e5484d" : "#4f7cff");
+    const cor = o.color || presets.color || (ehCartao ? "#b24038" : "#4e9390");
     const ico = o.icon || presets.icon || ACC_ICON_DEF[tp] || "🏦";
     if (isNew) body += '<div class="glabel"><span>Modelo rápido — preenche tudo com um toque</span></div><div class="presets">' +
       (ehCartao
@@ -141,7 +141,12 @@ function openForm(type, id, presets) {
     body += '<div class="g2">' + fld("Saldo inicial vale a partir de", '<input type="date" name="openingDate" value="' + (o.openingDate || TODAY()) + '">') +
       fld("Cor do ícone", '<input type="color" name="color" value="' + esc(cor) + '">') + "</div>";
     body += '<div class="f"><label>Ícone</label><input type="hidden" name="icon" value="' + esc(ico) + '">' +
-      '<div class="iconpick" id="iconpick">' + ICON_CHOICES.map(x => '<button type="button" data-ico="' + x + '" class="' + (x === ico ? "on" : "") + '">' + x + "</button>").join("") + "</div></div>";
+      '<div class="iconpick" id="iconpick">' + ICON_CHOICES.map(x => '<button type="button" data-ico="' + x + '" class="' + (x === ico ? "on" : "") + '">' + x + "</button>").join("") + "</div>" +
+      '<input type="hidden" name="img" value="' + esc(o.img || "") + '"><div class="imgpick" style="--ac:' + esc(cor) + '">' +
+      '<span class="accic lg" id="imgprev">' + (o.img ? '<img src="' + esc(o.img) + '" alt="">' : "") + "</span>" +
+      '<label class="btn sm ghost">Usar imagem própria<input type="file" accept="image/*" id="imgfile" hidden></label>' +
+      '<button type="button" class="btn sm ghost" id="imgrm"' + (o.img ? "" : " hidden") + ">Remover imagem</button></div>" +
+      '<div class="hint">Ex.: um print do ícone do app do banco. A imagem é recortada num quadrado, fica no lugar do ícone e é salva só neste aparelho, junto com os dados (entra no backup).</div></div>';
     body += '<div id="fxaccbox" style="' + (cur === "BRL" ? "display:none" : "") + '">' +
       fld("Cotação manual (R$ por unidade)", '<input type="number" name="fxRate" step="0.0001" min="0" value="' + (o.fxRate || "") + '" placeholder="deixe vazio para usar a cotação da internet">') +
       '<div class="hint">A cotação é baixada automaticamente em ⚙️ Configurações → Moedas. Preencha aqui só se quiser uma taxa fixa para quando não houver internet.</div></div>';
@@ -166,7 +171,8 @@ function openForm(type, id, presets) {
     body += fld("Observações", '<textarea name="notes" placeholder="Roteiro, reservas, documentos…">' + esc(o.notes || "") + "</textarea>");
     if (id) body += '<button type="button" class="btn sm ghost" data-tripchk="' + id + '" style="align-self:flex-start">✅ Gerar checklist da viagem</button>';
   }
-  const title = (isNew ? "Novo " : "Editar ") + TYPES[type][1].toLowerCase();
+  const nomeT = TYPES[type][1].toLowerCase();
+  const title = (isNew ? (/^(conta|tarefa|viagem|meta|categoria)/.test(nomeT) ? "Nova " : "Novo ") : "Editar ") + nomeT;
   showModal('<div class="mh"><h3>' + TYPES[type][0] + " " + title + '</h3><button class="ic" data-close>✕</button></div>' +
     '<form id="frm" data-type="' + type + '" data-id="' + (id || "") + '" data-regra="' + esc(JSON.stringify((rec && rec.regra) || (type === "rec" ? { tipo: "dia", dia: (rec && rec.day) || 5 } : null))) + '" data-subs="' + esc(JSON.stringify(o.subs || [])) + '"><div class="mb">' + body + '</div>' +
     '<div class="mf">' + (isNew ? "<span></span>" : '<div style="display:flex;gap:8px"><button type="button" class="btn ghost" data-del>Excluir</button><button type="button" class="btn ghost" data-dup>Duplicar</button></div>') +

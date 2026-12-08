@@ -79,7 +79,7 @@ function cardConta(a, saldo) {
   const f = monthFlow(a.id);
   const brl = toBRL(saldo, a);
   return '<div class="acccard" style="--ac:' + cor + '">' +
-    '<div class="acch"><span class="accic">' + accIcon(a) + "</span>" +
+    '<div class="acch"><span class="accic">' + accIconH(a) + "</span>" +
     '<div class="grow"><div class="accn">' + esc(a.name) + '</div>' +
     '<div class="hint">' + ACC_LABEL(a.type) + (c !== "BRL" ? " · " + esc(c) : "") + "</div></div>" +
     eyeBtn(a.id) + '<button class="mini-btn" data-open="accounts:' + a.id + '" title="Editar conta" aria-label="Editar conta">✎</button></div>' +
@@ -98,7 +98,7 @@ function cardCartao(c) {
   const r = cartaoResumo(c), cor = accColor(c);
   const paga = r.atual && r.atual.pay && r.atual.pay.paidAt;
   return '<div class="acccard" style="--ac:' + cor + '">' +
-    '<div class="acch"><span class="accic">' + accIcon(c) + "</span>" +
+    '<div class="acch"><span class="accic">' + accIconH(c) + "</span>" +
     '<div class="grow"><div class="accn">' + esc(c.name) + '</div>' +
     '<div class="hint">Fecha dia ' + (c.closeDay || 28) + " · vence dia " + (c.dueDay || 5) + "</div></div>" +
     eyeBtn(c.id) + '<button class="mini-btn" data-open="accounts:' + c.id + '" title="Editar cartão" aria-label="Editar cartão">✎</button></div>' +

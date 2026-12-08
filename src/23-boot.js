@@ -90,8 +90,8 @@ function initPWA() {
   }
   const manifest = {
     name: "Agenda+ — Calendário, Tarefas e Finanças", short_name: "Agenda+", start_url: ".", display: "standalone",
-    background_color: "#0e1116", theme_color: "#3c62f5", lang: "pt-BR", orientation: "any",
-    icons: [{ src: "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='110' fill='#3c62f5'/><text x='256' y='352' font-size='300' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>A</text></svg>"), sizes: "512x512", type: "image/svg+xml", purpose: "any" }]
+    background_color: "#1b1512", theme_color: "#2f4842", lang: "pt-BR", orientation: "any",
+    icons: [{ src: "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='110' fill='#2f4842'/><text x='256' y='352' font-size='300' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>A</text></svg>"), sizes: "512x512", type: "image/svg+xml", purpose: "any" }]
   };
   const l = document.createElement("link");
   l.rel = "manifest";

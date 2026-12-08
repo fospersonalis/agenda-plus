@@ -64,6 +64,20 @@ function bindForm() {
     };
     ac.onchange = updc; updc();
   }
+  const imf = MD().querySelector("#imgfile");
+  if (imf) {
+    const hidImg = MD().querySelector('[name="img"]'), prev = MD().querySelector("#imgprev"), rm = MD().querySelector("#imgrm");
+    imf.onchange = async () => {
+      const f = imf.files && imf.files[0];
+      imf.value = "";
+      if (!f) return;
+      try {
+        const url = await imagemQuadrada(f, 160);
+        hidImg.value = url; prev.innerHTML = '<img src="' + url + '" alt="">'; rm.hidden = false;
+      } catch (e) { toast("Não consegui ler essa imagem. Tente um PNG ou JPG."); }
+    };
+    rm.onclick = () => { hidImg.value = ""; prev.innerHTML = ""; rm.hidden = true; };
+  }
   const ip0 = MD().querySelector("#iconpick");
   if (ip0) ip0.querySelectorAll("[data-ico]").forEach(b => b.onclick = () => {
     MD().querySelector('[name="icon"]').value = b.dataset.ico;
@@ -279,7 +293,7 @@ async function saveForm(fd, type, id) {
     const base = {
       name: g("name"), type: g("type") || "corrente", opening: Math.round((+g("opening") || 0) * 100) / 100,
       openingDate: g("openingDate") || TODAY(), notes: g("notes"),
-      currency: g("currency") || "BRL", icon: g("icon") || "", color: g("color") || "", fxRate: +g("fxRate") || 0,
+      currency: g("currency") || "BRL", icon: g("icon") || "", img: g("img") || "", color: g("color") || "", fxRate: +g("fxRate") || 0,
       closeDay: +g("closeDay") || 28, dueDay: +g("dueDay") || 5, limit: +g("limit") || 0, payAccountId: g("payAccountId")
     };
     if (!base.name) return toast("Informe o nome da conta.");
@@ -332,4 +346,23 @@ async function saveForm(fd, type, id) {
     await dbPut(store, id ? Object.assign({}, S.data.trips.find(x => x.id === id), base) : Object.assign(base, { id: uid(), createdAt: now }));
   }
   await loadAll(); closeModal(); render(); toast(id ? "Alterações salvas." : "Criado com sucesso.");
+}
+
+
+/* Recorta o centro da imagem num quadrado e reduz para `lado` px.
+   WebP quando o navegador gera (arquivo bem menor); senão PNG. */
+async function imagemQuadrada(file, lado) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = erro; i.src = url; });
+    const m = Math.min(img.naturalWidth, img.naturalHeight);
+    if (!m) throw new Error("imagem vazia");
+    const cv = document.createElement("canvas");
+    cv.width = cv.height = lado;
+    const cx = cv.getContext("2d");
+    cx.imageSmoothingQuality = "high";
+    cx.drawImage(img, (img.naturalWidth - m) / 2, (img.naturalHeight - m) / 2, m, m, 0, 0, lado, lado);
+    const webp = cv.toDataURL("image/webp", 0.9);
+    return webp.startsWith("data:image/webp") ? webp : cv.toDataURL("image/png");
+  } finally { URL.revokeObjectURL(url); }
 }

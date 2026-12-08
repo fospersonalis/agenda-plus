@@ -3,37 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e1116">
+<meta name="theme-color" content="#2f4842">
 <title>Agenda+ — Calendário, Tarefas e Finanças</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234f7cff'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232f4842'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='%23d6c8b7' font-family='sans-serif' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E">
 <meta name="description" content="Agenda, tarefas e finanças pessoais num app só. Funciona offline; os dados ficam no seu aparelho.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Agenda+">
-<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAASrklEQVR42u2dyVNcWXaHf/dNOTFPCYhRkJAgKDSUShJyL1wVHVF2VDtqZTtCe/9NXvSiV/am265aVDsq5K6Iqna4q5CEWyoxihmBGAUCMvON93rxXiagQiLzZYLI5HwRuZCEUgn63n3nnXPuPWzo808FCKJEkOhHQJDQBEFCEwQJTRAkNEFCEwQJTRAkNEGQ0ARBQhMkNEGQ0ARBQhMECU0QJDRBQhMECU0QJDRBkNAEQUITJDRBkNAEQUITBAlNECQ0QUITBAlNECQ0QZDQBEFCEyQ0QZDQBEFCEwQJTRAkNEFCEwQJTRAkNEGQ0AQJTRAkNEGQ0ARBQhMECU2Q0ARBQhPEhUKhH8HlgEne2iWE9xsMQojDX5PQRFGI7IlrJpMAY5AkCUIIcMeBGghAUhQIzkloojhWZds0ISsKOm7eRH1nJ8KVlTBSKbxeXsbK8+dIvnkDNRh0V+tS+J6HPv9U0H99aa7MjmUhUl2Nm19+iYauLgjHccVlDJIs42B7G6Nff42N2VkomlYSUtNDYWnaDO440MJh3HvwAPWdndD392GmUrAMA1YqBX1/H8Hycgw/eIDatjbYpgnGGAlNXECfATiWhYFf/xqV0SiMRAKSLINJEhhjYJIESZbheBJf/+ILKIFAScTSJHSJrs7hqipEYzFYug5Jkt4bY1dGo+4qbVlFv0qT0KW4Ots2yurqoIXD4JwDp0gqSRKqm5rAHefUr6UsRwnwrhXOF0KAn8PDF2Ms+9XWC0NAabvSRwiBg2SqMO8FQJUlBEoko0BCF9mt2+YclZEw/uUfPociS8hHQc4FQgENo1Mz+O/HTxEMFEhqxsBOWJlzjoW9VZoxdizsEEeriyR0cYcZekrHZ7eG8I+f/g0Sug6J+b8tcyEQ1FR0tzThf36eABcCrAAic8eBbdvHhLZ0HbZp5vb5bBtWKgVJlg+zHUJAUhTIipK5W5HQRQoXAoosY3gwjv1kyhM6vwem/WQSTbU16O9ow+PJF4iEgu5Dm4/4mDsObMtCqKoK5XV1bgwsBBhjsC0L1VeuZCcgY+CcI1JTg6Z43K0aep+JMYbEzg4OtrddWYogtUdCv0MY07LQ1liP/o42mLYNRZbzj6E5h6YquD8Yx8jElK8VOi2sFg7jxm9+g2gshkA4fCxMYIxBcA7Htk8NPRhjsA0DbUND6Lh58xcXgaXr2F1dxfOHD7GzsgI1FLrQUpPQJ4UbjMGwbHzS14PKSBhvEknIBcgCSEyCYVq42dOFusoKJFI6ZCn72Dwtc6S6GsMPHqAyGnXDC8t659fnEnI4R0KXzGeWZUS7u1HT2opHv/89ViYmoF1gqSkPfQIO5wgFNNwbiMNynIIVGxgDTNtGY20Nhro7oZtWTukyIQRkRcGtL79ERUMD9IMDCC/MOOmVc0z+jvcwkklIsoyb3r/rWNaFzVeT0CetzqaFWEszuq80QTetvGPnt/PQjAH3B/s8YUTWnXOWruNKfz8auroy5exz+ZnIMmzTRKi8HLHhYTgXuKJIQp9wm7YcB/cG4ggFNF8PbadmTwwTg10daK6vgWnZORVA6js7IQp418jlc9umiZqWFmjhMITjkNDFgO04qIyE8UlfDIZV4NU5/aDlOKipKMfHvbHs7wBCQJJlhKuq3Pj1A6yQQggEIpHD/ukLuEqT0G+vnqaJa51taG2oz231zKlow+A4HMMDcQRUJetSuODc3XnygcrU6YwIhRwoplK3G98qinxmPReSxKCbJuLtLehoisIwsxDEyz1vLy8fL36c4+osKwr21tdhHBxk8t4k9AUudVu2jfqqStzo6YJumIVtSjohk1IWCuLutV6Ytn1q2CGEgBoI4OXYGA62t90dJuckdTq84Jxj7vHjC92RR0K/FW5cj3UiWlMFy7bBzjibYto27vb3oiwUhHOanF4MndrdxejXXwM4rNy965WrtO96H0mWEYxEMP7dd1ibnr7QexCpsHL0lipJuP9R/7ncSZmXHuxsjqK37QqeziwgHNTAuXj/Kh0MYn12Fn/+3e9w/YsvUBmNHjYV4WgzFIdtGFnHWYqqQta0Y2GE8OJ2fX8fT7/5Bgujoxe6qEJCH5XLttFSX4eBznbo5tmGG0f7RQKqinsDfRidmoXbbiRODz00DVtLS/j+t79FbXs7qpqaDj8vY+C2jUhNDdqGhtym/VNkljUNm3Nz2Jibg6yqgBAQ3s9lf3MTW4uLSBXJ7nASOlNMMXG7L4aq8gj2ClTqzubf1U0Lt+PdqK4oyzqFl5ZacI61qSmsTkwcz6MbBpp6etB+4wbEKf0cQgjIqoqNuTk8/eMfESgrO7YCM0mCoqoXvoeDhP5Fa6db6nYcBwzsHJugbDTX12Lwagf+/HQMZeFQVsWc9IOaGgz+ojFJUhSooVBOqR1FVREoK0MgEvmFuOn4mvYUFkm4oZsmupqb0NN6xV0lJeYvE+BzH4vMJNwf7IOf6+h9D3MFe58iavCXKNxgsGwbd671IhIMnJ5teNetTpb9tYN62ZWhWCcaa6phWhZK4HgMEhofsLOuPBzGnf6erPLBJ61siizjp/FpJAwj59U9k/+urMTNni4YppXXzhg/raN+vp6EvpC5Zzfc6GtvQUdTQ3YVu5OO3HI4/u3h91he34Kmqr7CDy54QSqUwuuOS+zuwtJ19/s55f0459jb3Lyw1T8SOpeeCs4xPNgHVVFyFim9T3D+1RomF5fxbHYeipS7kG4HnoX+jja0R+u9sIP5rt3LioKD7W3srq5CDQTeeYEJb8+gvr+PraUlKKoKQSt0cZe6aysqcKu327vV+ws3RiZewOEco1NzSOi6r5SfzR1UREL4pL8XhmXn3+UnBJ4/fAjLMCCrKnj6oEbvz9IPjVowiPE//Qmp3V1IikIrdDEfNaubFoa6O9BUWw3Tzr2zTpYkJFI6Hk++QFk4hLnVNcyuvEJAU3NepTN92Nd6EQ5ovh9OMxdaIICdlRU8+sMfYBkGguXlkBUlk9bTwmEomoZn336LhdHRY5tjQedyFG/Kbji9cyTH/l4uBMIBDWPzS1h4tYFQQMPeQRIjEy/wUVcHkjm+n8QYdMNCV0sTYq1XMD6/5G4w8LliCs6hhkJYGRvD/tYWYvfuoaa1FcFIBJZh4M36OuYfP8ba9LRbzi6Rg2+Uy7yru7muBh91dXq5Z8lXuPFo8gVSpomApkJVFDyZnME/f/YrX2EHFxwhLYh7A714OjOPcBYPdKfuMg+HkXj9Gk+++gpaKAQ1GIRjWdATCTDG3N0nJXSCv3RZc8+6aeFWbzdqK8phnbDbOZtw4yCl48nULDRFAeccAU3Fwto6Zl6uIugj7HB3m1v4JN6DqrII7AJscxKcQ/ZCDCEE9ETCPQYhFHIfGEtI5ksrNBcCmqpgeCAOh/OcS93p7MbMyissvtrIxMzpC2Vk4gUUWc75Ns684xNao3W41tlWsCapo6VrSZYz53aU4vl60qXsrLMsdDZGEW9v8aTxl914NOGGG+mMBBcCmqLgydQM9pMpKD5kFEJAlmXcH+wDPwvfSvyQSOkyhhumZePOtR6Uh0O+sgnpcGM0HW54kgghENBULK5t4sXLVQS09/c3v29X+I2eLjRUV575RgMSGsVf6o4EA7h7rReW7eSc782EGy9fYWFtHQFNOXbrTsfBI+PT3omlwld+vKG6EjdiV8+tN5uELtpSt4XethZ0NjdC9zEoJx0SPJqc9vqXpRPj8ydTs9hLJKHIUl6bdWVJzvmiIKEvU6nbO0QmqKq+crzpYsqTt8KNY2dXqCqWNjYxtbyKgOoz7DBNDFxtR2tDHQzTLpnmIRIahT3gpbq8DLfj/krdh+HGKhbXNn4Rbrwdp4+MT/kKOwDvwJuyCG7H3QNvSGgS+p2r3pX6Ohg+St2Z3o3JFyeGG8f3CioYnZ7Dm4OEr6N43S4+726iqTTCgoQ+ubfSjUv9tUnKkoT9E7IbJ4mvqSpebmxhcmnFDW+48FX8ibU2o+tKk/twSKs0CZ0+xtayLDTWVOG6lznIdepTtuHG2+dujExMQ/IZdhzPyFAcTUIfOWhcNy3c6OlCfZW/3K4bbih4NPH+cOPtIwpGp2ex6zPsyOTM+3tQEQ7DLrEyNQmNPOalKOnqm79YVJYk7CeTGJ12w43TYlrhpe9WNrcxufjS7e3IUch0VbO9sQF9Ha2+qpokdKnOS2moR7/P/gjOj/RurG1k3e8sMQbbdjAyPgWJ+RsLx4WAqigYHugD99F3QkKX6ryUfndeip8ONoHD3o1cTvTnXin8/17MYefgwHfYYZgWbvW6c1moFH7JhebpeSnX/M9LUSQJ+8kUnkzNQFOVrFNowmtWWtl8jYmFZQQ1zVfYkZnL0pX7XBYSugT7nmMtzehu8TcvhXOBgKZhdnUNyxtbCGpa5r2zekkSuBB4NPECssT8FbG9uSzDOc5lIaFLdl5Kbx7zUgRkWcIPfx3D7v4BDNNC0jCzf+k6BOf43+eT2Nh5k9UD5buKQh91d6C5rubMJguAtmChKOal3O7r8b2TWpIkpHQDf3tzELfjMcgy89VSnB6/5nc2iWV7c1ni3fjPH35EQFXhUPXw8ggtSRISqRTu9PeiLVoP3TB9r2pcCMTbWrwhmcJ3a5Rhmr5nfB/OZenDN395fGbjMkhoFMG8FNk9/EXO4zatm2bemz3yySEfncvS2RTF/Oo6AtTjcTli6MN5KRXuvJQCNMkzxiBJ+b1QoLksd/p7fZ3DR0IX9SEyJq7HrrrzUqzSyN26/SEO7l7Lci4LCV06sYYsSRge7CupPaHMmzRwtTmK3jzOsiahi3ReyuDV9pLbk5eZyzJ4vtMGSOgPPC/l43gMVeVlBTms5SIWi27HY6guL4NVYt8fCX1B5qWca7OVbaO5rhaDXR1nPiCUhL4A81KuNjeit62EY0whIEvM91wWErqo5qW4WYB85qUUz1HANJelpIV256WE8s7TCiHAz+HltyhydC55IeeygCqFF+sQmaRu4EZPFzoa/c1LSVcXFUWGKisQEGdyRxdeKZtz7u4+9/284M5l+XZklErhpSZ0el7K/YE+qKqClGnmXOrmXCAc1DA6PYd/f/g9ggHtTErLEmNIGiY+jnfjnz77FVJG7ju6D+eytKI9Wo/lDf8Di0joCzsvpRy3fB4ik2kVlSR89+QZfhybQkUkfCZxOGOAadnYeL2Lv7/7sa+zpAF3LktlJIxP+nsws7KGoKZd+g48pWQeknQDd6/F0VRbjUQq93mBAoCiKNh6s4fn84uoqSyHKp/RuXICKAuFsLW3h7GFJdwf6MNBKpVz+o1lHoLj+OqHH6kUXjoPhW6v8f2P/O/oEJwjqKkYm1/C2vYOFEmCwzk4F4V/eQ+EtuNgZHzad1trusjS3dKEWEtzHncmEvqC7eq20VRbnZmXks+eu5/Gp8EFP/MdIekS9l9n5rG9tw9FkX3uCucIaRruDvjfM0lCX7hSt4Vb8cN5KcxH1kFVFGzt7uHZzDyCqgYu+BnXRtwNtGvbrzE+v4Sgqvmad5KZy9IXK9hcFhIaH7bUraoK7g/0+ZqXkg43ApqK5/OLWN/ZharI59Klx5ibmflpfAp+KyOZuSwN9QWdy0JCf7B2SgsdjQ2+56UcCzfGpt1swzndttNhx9PZBWzv7UFRFF9hh/BOhiq1dtlLJ3T6QMQ7/b2+56Wkw43NnTf4eW7B960/v7BjB2Nzi+6xuX7Cjsxclqu+z+4joVH881KOZjd+nl/Exs4uVFU511MvGGPgguOn8em88/DR6ipc77ncc1mk4p6XYqK7pQntjQ1I6Dq4EHA49/ESGBmbPpsxallkKYKqimezC9ja3QOTJNgO9/d9OBx3+3shMXZp57IoxVwf5Fzg8zu3EK2uwl4iCVnOfbyxqijY2NnFs9kF37f8fHemq6qCtdc7mFx6ib+7ewv7yVTOo5WFcC/yXw31o/tKM+bX1hG4hKVwpajPrAsGML28gn/96r/cdBVDTlmOtNArm9t4k0hA9XGqUaGkVmQZ//H9X/ByYwuG5a97Lj0KQ5alSxtDs6HPPy3qSzipG166Lvf6YPrvKLKMcFD7oBmC9LG/uun2Nvv5LIwBXADhgPbBLk5aofOkLBzKezUS3oqPD7oJxZ3Lkj4MMt904GXtulNK4bhclMzOKkHn1VFzEkGQ0AQJTRAkNEGQ0ARBQhMECU2Q0ARBQhMECU0QJDRBQhMECU0QJDRBkNAEQUITJDRBkNAEQUITBAlNECQ0QUITBAlNECQ0QZDQBEFCEyQ0QZDQBEFCEwQJTRAkNEFCEwQJTRAkNEGQ0ARBQhMkNEGQ0ARBQhMECU0QJDRBQhMECU0QJDRBkNAEQUITJDRBkNAEQUITBAlNXGL+H0pUaRLBH34HAAAAAElFTkSuQmCC">
 <style>
 :root{
-  --bg:#f4f6fa; --panel:#ffffff; --panel-2:#f8fafc; --line:#e3e8f0;
-  --txt:#141a22; --muted:#6b7a90; --soft:#95a3b8;
-  --brand:#3c62f5; --brand-soft:#e8eeff;
-  --in:#0f9d63; --in-soft:#e2f6ee;
-  --out:#e0453c; --out-soft:#fdeceb;
-  --warn:#d98207; --warn-soft:#fdf2e0;
-  --trip:#8b5cf6; --trip-soft:#f0eaff;
-  --task:#0891b2; --task-soft:#e2f5fa;
+  /* paleta Miosotis: Latte, Green Tea, Fresh Water, Berry, Smoothie, Caramel, Pistachio, Ground Coffee
+     (tons ajustados para manter contraste de leitura ≥ 4,5:1 sobre o fundo) */
+  --bg:#f2ece3; --panel:#fcfaf6; --panel-2:#f7f2ea; --line:#e3d8c8;
+  --txt:#2b211c; --muted:#76675b; --soft:#9c8d80;
+  --brand:#2f4842; --brand-soft:#e2eae5; --on-brand:#fcfaf6;
+  --in:#367a76; --in-soft:#e1eeec;
+  --out:#b24038; --out-soft:#f7e4e1;
+  --warn:#b5502f; --warn-soft:#fae7df;
+  --trip:#8a5a40; --trip-soft:#f1e5dc;
+  --task:#7f6d12; --task-soft:#f1ecd3;
   --radius:14px; --radius-s:9px;
-  --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px -12px rgba(16,24,40,.18);
+  --shadow:0 1px 2px rgba(43,33,28,.05),0 8px 24px -12px rgba(43,33,28,.20);
   --fs:14px;
 }
 html[data-theme="dark"]{
-  --bg:#0e1116; --panel:#161b23; --panel-2:#1c222c; --line:#28303c;
-  --txt:#e8edf5; --muted:#93a1b5; --soft:#6c7b91;
-  --brand:#6d8dff; --brand-soft:#1e2740;
-  --in:#3ddc9a; --in-soft:#13291f;
-  --out:#ff7a70; --out-soft:#2d1a19;
-  --warn:#f0ac47; --warn-soft:#2c2213;
-  --trip:#a78bfa; --trip-soft:#241d3a;
-  --task:#38bdf8; --task-soft:#12252f;
+  --bg:#1b1512; --panel:#251d19; --panel-2:#2d241f; --line:#3e322b;
+  --txt:#efe6da; --muted:#b5a696; --soft:#8a7a6c;
+  --brand:#8fc0ad; --brand-soft:#22332e; --on-brand:#1b1512;
+  --in:#8ccfc9; --in-soft:#18302e;
+  --out:#ec8277; --out-soft:#3a201c;
+  --warn:#e9926f; --warn-soft:#3a2419;
+  --trip:#d9a585; --trip-soft:#33251d;
+  --task:#d2be5a; --task-soft:#302b14;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.7);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -49,7 +51,7 @@ button{cursor:pointer;background:none;border:none}
 #app{display:grid;grid-template-columns:212px 1fr;grid-template-rows:auto 1fr;height:100dvh}
 header{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.3px;font-size:15px;margin-right:4px}
-.brand .logo{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--trip));display:grid;place-items:center;color:#fff;font-size:14px;font-weight:800}
+.brand .logo{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--trip));display:grid;place-items:center;color:var(--on-brand);font-size:14px;font-weight:800}
 .nav-date{display:flex;align-items:center;gap:2px}
 .per{font-weight:650;min-width:168px;text-align:center;font-size:14.5px}
 .seg{display:flex;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
@@ -62,7 +64,7 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:10px 14
 .searchbox svg{position:absolute;left:10px;width:15px;height:15px;stroke:var(--soft);fill:none;stroke-width:2}
 .ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--line);background:var(--panel-2);font-size:15px}
 .ic:hover{background:var(--brand-soft);border-color:var(--brand)}
-.btn{padding:8px 13px;border-radius:10px;background:var(--brand);color:#fff;font-weight:650;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;border:1px solid transparent}
+.btn{padding:8px 13px;border-radius:10px;background:var(--brand);color:var(--on-brand);font-weight:650;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;border:1px solid transparent}
 .btn:hover{filter:brightness(1.08)}
 .btn.ghost{background:var(--panel-2);color:var(--txt);border-color:var(--line)}
 .btn.ghost:hover{background:var(--brand-soft);border-color:var(--brand)}
@@ -83,9 +85,9 @@ aside{background:var(--panel);border-right:1px solid var(--line);padding:12px 10
 .mini-grid button{padding:4px 0;border-radius:6px;color:var(--txt);position:relative}
 .mini-grid button.out{color:var(--soft);opacity:.5}
 .mini-grid button.today{color:var(--brand);font-weight:800}
-.mini-grid button.sel{background:var(--brand);color:#fff;font-weight:700}
+.mini-grid button.sel{background:var(--brand);color:var(--on-brand);font-weight:700}
 .mini-grid button.has::after{content:"";position:absolute;bottom:1px;left:50%;transform:translateX(-50%);width:3px;height:3px;border-radius:50%;background:var(--brand)}
-.mini-grid button.sel.has::after{background:#fff}
+.mini-grid button.sel.has::after{background:var(--on-brand)}
 .legend{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);padding:0 4px}
 .legend div{display:flex;align-items:center;gap:7px}
 .dot{width:8px;height:8px;border-radius:50%;flex:none}
@@ -99,7 +101,7 @@ main{overflow:auto;padding:14px;position:relative}
 .mcell .pills{display:flex;flex-direction:column;gap:3px;min-width:0}
 .mcell:hover{background:var(--panel-2)}
 .mcell.out{background:var(--panel-2);opacity:.62}
-.mcell.today .dnum{background:var(--brand);color:#fff}
+.mcell.today .dnum{background:var(--brand);color:var(--on-brand)}
 .mcell.weekend .dnum{color:var(--out)}
 .mcell .top{display:flex;align-items:center;justify-content:space-between;gap:4px}
 .dnum{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:650;flex:none}
@@ -138,7 +140,7 @@ main{overflow:auto;padding:14px;position:relative}
 .row .t2{font-size:11.5px;color:var(--muted);display:flex;gap:7px;flex-wrap:wrap;align-items:center}
 .row .val{font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
 .row.done .t1{text-decoration:line-through;opacity:.55}
-.chk{width:19px;height:19px;border-radius:6px;border:1.8px solid var(--soft);display:grid;place-items:center;flex:none;font-size:12px;color:#fff}
+.chk{width:19px;height:19px;border-radius:6px;border:1.8px solid var(--soft);display:grid;place-items:center;flex:none;font-size:12px;color:var(--on-brand)}
 .chk.on{background:var(--in);border-color:var(--in)}
 .empty{text-align:center;color:var(--soft);padding:16px 8px;font-size:12.5px}
 .mini-btn{opacity:.5;padding:3px 5px;border-radius:6px;font-size:12px}
@@ -207,14 +209,14 @@ main{overflow:auto;padding:14px;position:relative}
 #lockscreen{position:fixed;inset:0;background:var(--bg);z-index:200;display:grid;place-items:center}
 .lockbox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px}
 .lockbox h2{margin:0;font-size:20px;letter-spacing:-.4px}
-.locklogo{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,var(--brand),var(--trip));display:grid;place-items:center;color:#fff;font-size:32px;font-weight:800}
+.locklogo{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,var(--brand),var(--trip));display:grid;place-items:center;color:var(--on-brand);font-size:32px;font-weight:800}
 .lockbox form{display:flex;gap:8px}
 .lockbox input{padding:11px 14px;border:1px solid var(--line);border-radius:11px;background:var(--panel);outline:none;font-size:17px;text-align:center;letter-spacing:4px;width:150px}
 .lockbox input:focus{border-color:var(--brand)}
 .fab{display:none}
 @media(max-width:900px){
   .fab{display:grid;place-items:center;position:fixed;right:14px;bottom:calc(64px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;
-       background:var(--brand);color:#fff;font-size:26px;font-weight:300;line-height:1;z-index:45;box-shadow:0 8px 20px -6px rgba(0,0,0,.45)}
+       background:var(--brand);color:var(--on-brand);font-size:26px;font-weight:300;line-height:1;z-index:45;box-shadow:0 8px 20px -6px rgba(0,0,0,.45)}
   .fab:active{transform:scale(.94)}
 }
 .subrow{display:flex;align-items:center;gap:8px;padding:5px 7px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);margin-bottom:4px;cursor:pointer}
@@ -253,14 +255,14 @@ main{overflow:auto;padding:14px;position:relative}
 .lockbar{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:6px 11px}
 .subtabs{display:flex;gap:5px;overflow-x:auto;padding-bottom:10px;margin-bottom:2px}
 .subtabs button{padding:7px 13px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
-.subtabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.subtabs button.on{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
 .filters{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:11px}
 .finacts{display:flex;flex-wrap:wrap;gap:7px;align-items:center;min-width:0}
 .lockbar{flex-wrap:wrap}
 .filters select,.filters input{padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--panel);outline:none;font-size:13px}
 .filters select:focus,.filters input:focus{border-color:var(--brand)}
 .chip{padding:6px 11px;border-radius:20px;border:1px solid var(--line);background:var(--panel);font-size:12.5px;font-weight:600;color:var(--muted)}
-.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip.on{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
 .list{display:flex;flex-direction:column;gap:6px}
 .glabel{font-size:11px;font-weight:750;color:var(--soft);text-transform:uppercase;letter-spacing:.6px;padding:10px 2px 2px;display:flex;justify-content:space-between}
 
@@ -350,12 +352,12 @@ main{overflow:auto;padding:14px;position:relative}
 }
 
 /* ---------------- acessibilidade ---------------- */
-.skip{position:absolute;left:-9999px;top:0;z-index:300;background:var(--brand);color:#fff;padding:9px 14px;border-radius:0 0 10px 0;font-weight:650}
+.skip{position:absolute;left:-9999px;top:0;z-index:300;background:var(--brand);color:var(--on-brand);padding:9px 14px;border-radius:0 0 10px 0;font-weight:650}
 .skip:focus{left:0}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
 .mcell:focus-visible,.wkev:focus-visible{outline-offset:-2px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
-@media (prefers-contrast: more){:root{--line:#94a3b8;--muted:#334155}}
+@media (prefers-contrast: more){:root{--line:#a8977f;--muted:#4a3d33}}
 
 /* ---------------- impressão ---------------- */
 @media print{
@@ -420,11 +422,25 @@ main{overflow:auto;padding:14px;position:relative}
 .fatbox.vazio{opacity:.6;cursor:default}
 .fatbox b{display:block;font-size:17px;font-weight:760;font-variant-numeric:tabular-nums;margin:2px 0}
 .updbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;
-  background:var(--brand);color:#fff;font-weight:700;font-size:13px;padding:10px 16px;border-radius:22px;box-shadow:var(--shadow)}
+  background:var(--brand);color:var(--on-brand);font-weight:700;font-size:13px;padding:10px 16px;border-radius:22px;box-shadow:var(--shadow)}
 @media(max-width:640px){
   .accgrid{grid-template-columns:1fr}
   .accv{font-size:21px}
 }
+
+/* ---------------- ícones próprios ---------------- */
+.ico{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;display:inline-block;overflow:visible}
+.bottomnav .em .ico,aside nav .em .ico{width:20px;height:20px}
+.accic{color:var(--ac,var(--muted));overflow:hidden}
+.accic .ico{width:18px;height:18px}
+.accic.sm .ico{width:14px;height:14px}
+.accic.lg .ico{width:28px;height:28px}
+.accic img{width:100%;height:100%;object-fit:cover;display:block}
+.accic.lg{width:52px;height:52px;border-radius:14px}
+.preset .ico{color:var(--ac)}
+.imgpick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
+.imgpick .accic:empty::after{content:"sem imagem";font-size:9px;color:var(--soft);text-align:center;line-height:1.1}
+.f input[type=color]{min-height:38px;padding:3px 4px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -728,6 +744,166 @@ const regraTexto = r => !r ? "" :
   r.tipo === "semana" ? ((+r.n === -1 ? "última " : ["1ª", "2ª", "3ª", "4ª", "5ª"][(+r.n || 1) - 1] + " ") + WD3[+r.wd || 0].toLowerCase()) :
   "dia " + (r.dia || 1);
 
+/* Agenda+ — Ícones próprios (SVG de traço único) no lugar dos emojis
+   Parte do build: src/*.js é concatenado em index.html por build.mjs.
+
+   Como funciona: o código continua escrevendo emojis (ex.: "💳 Fatura"), e um
+   observador troca cada emoji conhecido por um <svg> do conjunto abaixo assim
+   que ele aparece na tela. Vantagens: um ponto único de troca, nada a reescrever
+   nos módulos, e o ícone herda a cor do texto (currentColor), então segue o tema.
+   Onde HTML não é permitido (<option>, <textarea>, title, placeholder) o emoji
+   é só removido. */
+/* ================= 2b. Ícones ================= */
+
+const ICON_PATHS = {
+  card: '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/>',
+  bank: '<path d="M3 9.5 12 4l9 5.5M4.5 9.5h15M6 10v7.5M10 10v7.5M14 10v7.5M18 10v7.5M3.5 20.5h17"/>',
+  landmark: '<path d="M3 9h18L12 3.5zM5.5 9v8.5M9.5 9v8.5M14.5 9v8.5M18.5 9v8.5M4 17.5h16M3 20.5h18"/>',
+  plane: '<path d="M2.5 13.6 20.3 8a1.7 1.7 0 0 0-1-3.2l-5.1 1.4-6-3.5-1.9.6 3.7 4.4-4.5 1.3-2.3-1.7-1.4.5 1.4 3.5z"/><path d="M3 20.5h18"/>',
+  check: '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12.4 2.8 2.8L16.2 9.6"/>',
+  wallet: '<path d="M18.5 7V5.6A1.6 1.6 0 0 0 16.9 4H5.2a2.2 2.2 0 0 0 0 4.4h13.8a1.5 1.5 0 0 1 1.5 1.5v8.6a1.5 1.5 0 0 1-1.5 1.5H5a2 2 0 0 1-2-2V6.2"/><circle cx="16.3" cy="14.2" r="1.1" fill="currentColor" stroke="none"/>',
+  alert: '<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4"/><circle cx="12" cy="16.9" r=".9" fill="currentColor" stroke="none"/>',
+  sliders: '<path d="M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h11M19 17.5h1"/><circle cx="15" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17.5" r="2"/>',
+  piggy: '<path d="M4.5 11.5a7 5.6 0 0 1 13.2-3h1.8v3.1l1.5.6v3.2h-2.1l-1.3 2.7h-2.4l-.5-1.4H9.8l-.5 1.4H6.9l-.6-2.3a5.2 5.2 0 0 1-1.8-4.3z"/><path d="M10.5 6.6h3.5"/><circle cx="15.6" cy="10.6" r=".8" fill="currentColor" stroke="none"/>',
+  exchange: '<path d="M4 8h14.5M15 4.5 18.5 8 15 11.5M20 16H5.5M9 12.5 5.5 16 9 19.5"/>',
+  calendar: '<rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="8" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r=".9" fill="currentColor" stroke="none"/>',
+  lock: '<rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/>',
+  unlock: '<rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 7.6-1.7M12 14.5v2.5"/>',
+  trend: '<path d="m3 17 6-6 4 4 8-8M15 7h6v6"/>',
+  eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  eyeoff: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 3.5 20 20.5"/>',
+  repeat: '<path d="m17 2.5 3 3-3 3M4 11.5v-2a4 4 0 0 1 4-4h12M7 21.5l-3-3 3-3M20 12.5v2a4 4 0 0 1-4 4H4"/>',
+  clip: '<path d="m20 11.5-8.2 8.2a5 5 0 0 1-7.1-7.1L13 4.3a3.3 3.3 0 0 1 4.7 4.7l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4l7.5-7.5"/>',
+  tag: '<path d="M3 12.2V4.5A1.5 1.5 0 0 1 4.5 3h7.7l8.8 8.8a1.5 1.5 0 0 1 0 2.1l-7.1 7.1a1.5 1.5 0 0 1-2.1 0z"/><circle cx="7.8" cy="7.8" r="1.3"/>',
+  shield: '<path d="M12 2.8 4.5 5.6v5.9c0 4.8 3.2 8.3 7.5 9.7 4.3-1.4 7.5-4.9 7.5-9.7V5.6z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
+  save: '<path d="M5.5 3.5h10.3l4.7 4.7v10.3a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M8 3.5v4.5h7V3.5M7.5 20.5v-6h9v6"/>',
+  trash: '<path d="M4 6.5h16M9.5 6.5V4h5v2.5M6 6.5l1 14h10l1-14M10 10.5v6M14 10.5v6"/>',
+  cash: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.7"/><path d="M6 12h.01M18 12h.01"/>',
+  backpack: '<path d="M6 10a6 6 0 0 1 12 0v9.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19.5z"/><path d="M9.5 4.5V3.2h5v1.3M9 21v-5h6v5M6 13h12"/>',
+  dot: '<circle cx="12" cy="12" r="6.5" fill="currentColor" stroke="none"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  file: '<path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5M8.5 13h7M8.5 16.5h5"/>',
+  receipt: '<path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/>',
+  chart: '<path d="M4 3.5V20h16.5M8.5 16v-4M12.5 16V8M16.5 16v-6"/>',
+  clipboard: '<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/>',
+  sparkle: '<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+  bell: '<path d="M6 16.5v-5.5a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 21.2h4"/>',
+  folder: '<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/>',
+  blocks: '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 12h18M9.5 5v7M14.5 12v7"/>',
+  pin: '<path d="M12 21.5s-6.5-6-6.5-11.5a6.5 6.5 0 0 1 13 0c0 5.5-6.5 11.5-6.5 11.5z"/><circle cx="12" cy="10" r="2.3"/>',
+  coin: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-3.5-5.8"/>',
+  cloud: '<path d="M7 18.5a4.5 4.5 0 0 1-.7-8.9A6 6 0 0 1 17.8 9a4.8 4.8 0 0 1-.3 9.5z"/>',
+  phone: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  lifebuoy: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/>',
+  printer: '<path d="M7 8V3h10v5M7 17H4.5A1.5 1.5 0 0 1 3 15.5v-6A1.5 1.5 0 0 1 4.5 8h15A1.5 1.5 0 0 1 21 9.5v6a1.5 1.5 0 0 1-1.5 1.5H17"/><path d="M7 14h10v7H7z"/>',
+  clock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2.5h4"/>',
+  pencil: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+  cart: '<path d="M3 4h2.5l2.2 11h10.8l2-8H6.4"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/>'
+};
+
+/* emoji → ícone. Setas e sinais tipográficos (✕ ✓ → ↑ ↓ ⇄ ↻ ↳ ★) ficam como
+   texto: já são monocromáticos e combinam com a fonte. */
+const EMOJI_ICON = {
+  "💳": "card", "💜": "card", "💛": "card", "⬛": "card",
+  "🏦": "bank", "🏛": "landmark", "✈": "plane",
+  "✅": "check", "☑": "check",
+  "💰": "wallet", "👛": "wallet",
+  "⚠": "alert", "⚙": "sliders", "🐷": "piggy", "💱": "exchange",
+  "📅": "calendar", "🗓": "calendar",
+  "🔒": "lock", "🔐": "lock", "🔓": "unlock",
+  "📈": "trend", "👁": "eye", "🙈": "eyeoff",
+  "🔁": "repeat", "🔄": "repeat", "📎": "clip", "🏷": "tag", "🛡": "shield",
+  "💾": "save", "🗑": "trash", "💵": "cash", "💸": "cash", "🎒": "backpack",
+  "🟠": "dot", "🔷": "dot", "🟣": "dot",
+  "🌐": "globe", "📜": "file", "📄": "file", "🧾": "receipt",
+  "📊": "chart", "📋": "clipboard", "🎯": "target", "🔮": "sparkle", "✨": "sparkle",
+  "🔍": "search", "🔎": "search", "🔔": "bell", "📁": "folder", "📂": "folder",
+  "🧱": "blocks", "📌": "pin", "📍": "pin", "🪙": "coin", "🔜": "arrow",
+  "🤝": "users", "☁": "cloud", "📲": "phone", "🛟": "lifebuoy", "🖨": "printer",
+  "⏱": "clock", "✎": "pencil", "🛒": "cart"
+};
+const EMOJI_RE = new RegExp("(" + Object.keys(EMOJI_ICON).sort((a, b) => b.length - a.length).join("|") + ")\\uFE0F?", "gu");
+const SVGNS = "http://www.w3.org/2000/svg";
+
+/* Para quem quiser usar direto em HTML: _I("card") */
+const _I = (nome, cls) => '<svg class="ico' + (cls ? " " + cls : "") + '" aria-hidden="true" focusable="false"><use href="#i-' + nome + '"/></svg>';
+
+function iconSprite() {
+  if (document.getElementById("iconsprite")) return;
+  const box = document.createElement("div");
+  box.id = "iconsprite";
+  box.style.display = "none";
+  box.innerHTML = '<svg xmlns="' + SVGNS + '"><defs>' +
+    Object.entries(ICON_PATHS).map(([k, v]) => '<symbol id="i-' + k + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + v + "</symbol>").join("") +
+    "</defs></svg>";
+  document.body.prepend(box);
+}
+
+const temEmoji = (t) => { EMOJI_RE.lastIndex = 0; return EMOJI_RE.test(t); };
+const tiraEmoji = (t) => t.replace(EMOJI_RE, "").replace(/^\s+/, "");
+const SEM_HTML = "option,select,textarea,title,script,style,[contenteditable]";
+
+function iconNode(nome) {
+  const s = document.createElementNS(SVGNS, "svg");
+  s.setAttribute("class", "ico");
+  s.setAttribute("aria-hidden", "true");
+  s.setAttribute("focusable", "false");
+  const u = document.createElementNS(SVGNS, "use");
+  u.setAttribute("href", "#i-" + nome);
+  s.appendChild(u);
+  return s;
+}
+
+function iconizaTexto(n) {
+  const v = n.nodeValue, p = n.parentNode;
+  if (!p || !v || !temEmoji(v)) return;
+  if (p.nodeType !== 1 || p.closest(SEM_HTML) || p.namespaceURI === SVGNS) { n.nodeValue = tiraEmoji(v); return; }
+  const frag = document.createDocumentFragment();
+  let ult = 0;
+  EMOJI_RE.lastIndex = 0;
+  for (const m of v.matchAll(EMOJI_RE)) {
+    if (m.index > ult) frag.appendChild(document.createTextNode(v.slice(ult, m.index)));
+    frag.appendChild(iconNode(EMOJI_ICON[m[1]]));
+    ult = m.index + m[0].length;
+  }
+  if (ult < v.length) frag.appendChild(document.createTextNode(v.slice(ult)));
+  p.replaceChild(frag, n);
+}
+
+function iconiza(raiz) {
+  if (!raiz) return;
+  if (raiz.nodeType === 3) return iconizaTexto(raiz);
+  if (raiz.nodeType !== 1 && raiz.nodeType !== 11) return;
+  const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+  const lista = [];
+  while (w.nextNode()) if (temEmoji(w.currentNode.nodeValue)) lista.push(w.currentNode);
+  lista.forEach(iconizaTexto);
+  const els = raiz.querySelectorAll ? raiz.querySelectorAll("[title],[placeholder],[aria-label]") : [];
+  [raiz.nodeType === 1 ? raiz : null, ...els].forEach((el) => {
+    if (!el || !el.getAttribute) return;
+    ["title", "placeholder", "aria-label"].forEach((a) => {
+      const t = el.getAttribute(a);
+      if (t && temEmoji(t)) el.setAttribute(a, tiraEmoji(t));
+    });
+  });
+}
+
+function iniciaIcones() {
+  iconSprite();
+  iconiza(document.body);
+  new MutationObserver((ms) => {
+    for (const m of ms) {
+      if (m.type === "characterData") iconizaTexto(m.target);
+      else m.addedNodes.forEach(iconiza);
+    }
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+}
+if (document.body) iniciaIcones(); else document.addEventListener("DOMContentLoaded", iniciaIcones);
+
 /* Agenda+ — Estado da aplicação e acessores
    Parte do build: src/*.js é concatenado em index.html por build.mjs. */
 const S = {
@@ -957,6 +1133,8 @@ const ACC_ICON_DEF = {
   moeda: "💱", investimento: "📈", bloqueado: "🏛️", cartao: "💳"
 };
 const accIcon = a => (a && a.icon) || ACC_ICON_DEF[(a || {}).type] || "🏦";
+/* Ícone para HTML: a imagem própria da conta, se houver; senão o ícone padrão. */
+const accIconH = a => (a && a.img) ? '<img src="' + esc(a.img) + '" alt="">' : accIcon(a);
 const accColor = a => (a && a.color) || (isCard(a) ? "var(--out)" : "var(--brand)");
 
 /* Modelos prontos: nome, tipo, ícone, cor e moeda. Clicar preenche o formulário. */
@@ -974,7 +1152,8 @@ const CARD_PRESETS = [
   ["Nubank", "💜", "#820ad1"], ["Inter", "🟠", "#ff7a00"], ["Itaú", "🔷", "#ec7000"],
   ["C6 Bank", "⬛", "#3a3a3a"], ["Will Bank", "💛", "#e0b000"], ["Outro cartão", "💳", "#e5484d"]
 ];
-const ICON_CHOICES = ["🏦", "💳", "💵", "👛", "🎒", "💱", "📈", "🏛️", "🐷", "🟠", "🟣", "🔷", "🌐", "⬛", "💜", "💛", "🪙", "🧾"];
+/* um de cada desenho (🟠 = disco na cor da conta) */
+const ICON_CHOICES = ["🏦", "💳", "💵", "👛", "🎒", "💱", "📈", "🏛️", "🐷", "🌐", "🪙", "🧾", "🛒", "🟠"];
 
 /* ---- moeda da conta ---- */
 const CUR_SYM = {
@@ -1612,7 +1791,7 @@ function cardConta(a, saldo) {
   const f = monthFlow(a.id);
   const brl = toBRL(saldo, a);
   return '<div class="acccard" style="--ac:' + cor + '">' +
-    '<div class="acch"><span class="accic">' + accIcon(a) + "</span>" +
+    '<div class="acch"><span class="accic">' + accIconH(a) + "</span>" +
     '<div class="grow"><div class="accn">' + esc(a.name) + '</div>' +
     '<div class="hint">' + ACC_LABEL(a.type) + (c !== "BRL" ? " · " + esc(c) : "") + "</div></div>" +
     eyeBtn(a.id) + '<button class="mini-btn" data-open="accounts:' + a.id + '" title="Editar conta" aria-label="Editar conta">✎</button></div>' +
@@ -1631,7 +1810,7 @@ function cardCartao(c) {
   const r = cartaoResumo(c), cor = accColor(c);
   const paga = r.atual && r.atual.pay && r.atual.pay.paidAt;
   return '<div class="acccard" style="--ac:' + cor + '">' +
-    '<div class="acch"><span class="accic">' + accIcon(c) + "</span>" +
+    '<div class="acch"><span class="accic">' + accIconH(c) + "</span>" +
     '<div class="grow"><div class="accn">' + esc(c.name) + '</div>' +
     '<div class="hint">Fecha dia ' + (c.closeDay || 28) + " · vence dia " + (c.dueDay || 5) + "</div></div>" +
     eyeBtn(c.id) + '<button class="mini-btn" data-open="accounts:' + c.id + '" title="Editar cartão" aria-label="Editar cartão">✎</button></div>' +
@@ -1704,7 +1883,7 @@ function showCard(id) {
   if (!c || !isCard(c)) return;
   const r = cartaoResumo(c), cor = accColor(c);
   const paga = r.atual && r.atual.pay && r.atual.pay.paidAt;
-  showModal('<div class="mh"><h3><span class="accic" style="--ac:' + cor + '">' + accIcon(c) + "</span> " + esc(c.name) +
+  showModal('<div class="mh"><h3><span class="accic" style="--ac:' + cor + '">' + accIconH(c) + "</span> " + esc(c.name) +
     '</h3><button class="ic" data-close aria-label="Fechar">✕</button></div><div class="mb">' +
     '<div class="hint">Fecha dia ' + (c.closeDay || 28) + " · vence dia " + (c.dueDay || 5) +
     (c.payAccountId ? " · debita em " + esc(accName(c.payAccountId)) : " · conta de débito não definida") + "</div>" +
@@ -1745,7 +1924,7 @@ function showAccount(id) {
   const movs = cashMoves(de, ate).filter(m => m.accId === id).sort((a2, b2) => b2.date.localeCompare(a2.date));
   const saldo = (balanceByAccount(t0))[id] || 0;
   const f = monthFlow(id);
-  showModal('<div class="mh"><h3><span class="accic" style="--ac:' + accColor(a) + '">' + accIcon(a) + "</span> " + esc(a.name) +
+  showModal('<div class="mh"><h3><span class="accic" style="--ac:' + accColor(a) + '">' + accIconH(a) + "</span> " + esc(a.name) +
     '</h3><button class="ic" data-close aria-label="Fechar">✕</button></div><div class="mb">' +
     '<div class="stats" style="margin:0">' +
     stat("Saldo hoje", moneyC(saldo, cur), saldo >= 0 ? "pos" : "neg", "◎") +
@@ -1867,7 +2046,7 @@ function viewConfig() {
         (p[4] !== "BRL" ? ' <i class="natchip">' + p[4] + "</i>" : "") + "</button>").join("") + "</div>";
     h += '<div class="glabel"><span>Minhas contas · ' + ca.length + "</span></div>";
     h += ca.length ? '<div class="list">' + ca.map(a =>
-      '<div class="row" style="border-left-color:' + accColor(a) + '"><span class="accic sm">' + accIcon(a) + "</span>" +
+      '<div class="row" style="border-left-color:' + accColor(a) + '"><span class="accic sm" style="--ac:' + accColor(a) + '">' + accIconH(a) + "</span>" +
       '<div class="grow" data-open="accounts:' + a.id + '"><div class="t1">' + esc(a.name) + '</div><div class="t2"><span>' + ACC_LABEL(a.type) + "</span>" +
       "<span>· " + esc(accCur(a)) + "</span><span>· inicial " + moneyC(a.opening, accCur(a)) + (a.openingDate ? " em " + fmtBR(a.openingDate) : "") + "</span></div></div>" +
       '<button class="mini-btn" data-accdet="' + a.id + '" title="Extrato" aria-label="Extrato">🔍</button>' +
@@ -1882,7 +2061,7 @@ function viewConfig() {
       CARD_PRESETS.map((p, i) => '<button class="preset" data-cpreset="' + i + '" style="--ac:' + p[2] + '"><span>' + p[1] + "</span>" + esc(p[0]) + "</button>").join("") + "</div>";
     h += '<div class="glabel"><span>Meus cartões · ' + cs.length + "</span></div>";
     h += cs.length ? '<div class="list">' + cs.map(c =>
-      '<div class="row" style="border-left-color:' + accColor(c) + '"><span class="accic sm">' + accIcon(c) + "</span>" +
+      '<div class="row" style="border-left-color:' + accColor(c) + '"><span class="accic sm" style="--ac:' + accColor(c) + '">' + accIconH(c) + "</span>" +
       '<div class="grow" data-carddet="' + c.id + '"><div class="t1">' + esc(c.name) + '</div><div class="t2">' +
       "<span>fecha dia " + (c.closeDay || 28) + "</span><span>· vence dia " + (c.dueDay || 5) + "</span>" +
       "<span>· limite " + (c.limit ? money(c.limit) : "não informado") + "</span>" +
@@ -3879,7 +4058,7 @@ function openForm(type, id, presets) {
     const tp = o.type || presets.type || "corrente";
     const ehCartao = tp === "cartao";
     const cur = o.currency || presets.currency || "BRL";
-    const cor = o.color || presets.color || (ehCartao ? "#e5484d" : "#4f7cff");
+    const cor = o.color || presets.color || (ehCartao ? "#b24038" : "#4e9390");
     const ico = o.icon || presets.icon || ACC_ICON_DEF[tp] || "🏦";
     if (isNew) body += '<div class="glabel"><span>Modelo rápido — preenche tudo com um toque</span></div><div class="presets">' +
       (ehCartao
@@ -3893,7 +4072,12 @@ function openForm(type, id, presets) {
     body += '<div class="g2">' + fld("Saldo inicial vale a partir de", '<input type="date" name="openingDate" value="' + (o.openingDate || TODAY()) + '">') +
       fld("Cor do ícone", '<input type="color" name="color" value="' + esc(cor) + '">') + "</div>";
     body += '<div class="f"><label>Ícone</label><input type="hidden" name="icon" value="' + esc(ico) + '">' +
-      '<div class="iconpick" id="iconpick">' + ICON_CHOICES.map(x => '<button type="button" data-ico="' + x + '" class="' + (x === ico ? "on" : "") + '">' + x + "</button>").join("") + "</div></div>";
+      '<div class="iconpick" id="iconpick">' + ICON_CHOICES.map(x => '<button type="button" data-ico="' + x + '" class="' + (x === ico ? "on" : "") + '">' + x + "</button>").join("") + "</div>" +
+      '<input type="hidden" name="img" value="' + esc(o.img || "") + '"><div class="imgpick" style="--ac:' + esc(cor) + '">' +
+      '<span class="accic lg" id="imgprev">' + (o.img ? '<img src="' + esc(o.img) + '" alt="">' : "") + "</span>" +
+      '<label class="btn sm ghost">Usar imagem própria<input type="file" accept="image/*" id="imgfile" hidden></label>' +
+      '<button type="button" class="btn sm ghost" id="imgrm"' + (o.img ? "" : " hidden") + ">Remover imagem</button></div>" +
+      '<div class="hint">Ex.: um print do ícone do app do banco. A imagem é recortada num quadrado, fica no lugar do ícone e é salva só neste aparelho, junto com os dados (entra no backup).</div></div>';
     body += '<div id="fxaccbox" style="' + (cur === "BRL" ? "display:none" : "") + '">' +
       fld("Cotação manual (R$ por unidade)", '<input type="number" name="fxRate" step="0.0001" min="0" value="' + (o.fxRate || "") + '" placeholder="deixe vazio para usar a cotação da internet">') +
       '<div class="hint">A cotação é baixada automaticamente em ⚙️ Configurações → Moedas. Preencha aqui só se quiser uma taxa fixa para quando não houver internet.</div></div>';
@@ -3918,7 +4102,8 @@ function openForm(type, id, presets) {
     body += fld("Observações", '<textarea name="notes" placeholder="Roteiro, reservas, documentos…">' + esc(o.notes || "") + "</textarea>");
     if (id) body += '<button type="button" class="btn sm ghost" data-tripchk="' + id + '" style="align-self:flex-start">✅ Gerar checklist da viagem</button>';
   }
-  const title = (isNew ? "Novo " : "Editar ") + TYPES[type][1].toLowerCase();
+  const nomeT = TYPES[type][1].toLowerCase();
+  const title = (isNew ? (/^(conta|tarefa|viagem|meta|categoria)/.test(nomeT) ? "Nova " : "Novo ") : "Editar ") + nomeT;
   showModal('<div class="mh"><h3>' + TYPES[type][0] + " " + title + '</h3><button class="ic" data-close>✕</button></div>' +
     '<form id="frm" data-type="' + type + '" data-id="' + (id || "") + '" data-regra="' + esc(JSON.stringify((rec && rec.regra) || (type === "rec" ? { tipo: "dia", dia: (rec && rec.day) || 5 } : null))) + '" data-subs="' + esc(JSON.stringify(o.subs || [])) + '"><div class="mb">' + body + '</div>' +
     '<div class="mf">' + (isNew ? "<span></span>" : '<div style="display:flex;gap:8px"><button type="button" class="btn ghost" data-del>Excluir</button><button type="button" class="btn ghost" data-dup>Duplicar</button></div>') +
@@ -4000,6 +4185,20 @@ function bindForm() {
       if (ol) ol.textContent = "Saldo inicial (" + ac.value + ")";
     };
     ac.onchange = updc; updc();
+  }
+  const imf = MD().querySelector("#imgfile");
+  if (imf) {
+    const hidImg = MD().querySelector('[name="img"]'), prev = MD().querySelector("#imgprev"), rm = MD().querySelector("#imgrm");
+    imf.onchange = async () => {
+      const f = imf.files && imf.files[0];
+      imf.value = "";
+      if (!f) return;
+      try {
+        const url = await imagemQuadrada(f, 160);
+        hidImg.value = url; prev.innerHTML = '<img src="' + url + '" alt="">'; rm.hidden = false;
+      } catch (e) { toast("Não consegui ler essa imagem. Tente um PNG ou JPG."); }
+    };
+    rm.onclick = () => { hidImg.value = ""; prev.innerHTML = ""; rm.hidden = true; };
   }
   const ip0 = MD().querySelector("#iconpick");
   if (ip0) ip0.querySelectorAll("[data-ico]").forEach(b => b.onclick = () => {
@@ -4216,7 +4415,7 @@ async function saveForm(fd, type, id) {
     const base = {
       name: g("name"), type: g("type") || "corrente", opening: Math.round((+g("opening") || 0) * 100) / 100,
       openingDate: g("openingDate") || TODAY(), notes: g("notes"),
-      currency: g("currency") || "BRL", icon: g("icon") || "", color: g("color") || "", fxRate: +g("fxRate") || 0,
+      currency: g("currency") || "BRL", icon: g("icon") || "", img: g("img") || "", color: g("color") || "", fxRate: +g("fxRate") || 0,
       closeDay: +g("closeDay") || 28, dueDay: +g("dueDay") || 5, limit: +g("limit") || 0, payAccountId: g("payAccountId")
     };
     if (!base.name) return toast("Informe o nome da conta.");
@@ -4269,6 +4468,25 @@ async function saveForm(fd, type, id) {
     await dbPut(store, id ? Object.assign({}, S.data.trips.find(x => x.id === id), base) : Object.assign(base, { id: uid(), createdAt: now }));
   }
   await loadAll(); closeModal(); render(); toast(id ? "Alterações salvas." : "Criado com sucesso.");
+}
+
+
+/* Recorta o centro da imagem num quadrado e reduz para `lado` px.
+   WebP quando o navegador gera (arquivo bem menor); senão PNG. */
+async function imagemQuadrada(file, lado) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = erro; i.src = url; });
+    const m = Math.min(img.naturalWidth, img.naturalHeight);
+    if (!m) throw new Error("imagem vazia");
+    const cv = document.createElement("canvas");
+    cv.width = cv.height = lado;
+    const cx = cv.getContext("2d");
+    cx.imageSmoothingQuality = "high";
+    cx.drawImage(img, (img.naturalWidth - m) / 2, (img.naturalHeight - m) / 2, m, m, 0, 0, lado, lado);
+    const webp = cv.toDataURL("image/webp", 0.9);
+    return webp.startsWith("data:image/webp") ? webp : cv.toDataURL("image/png");
+  } finally { URL.revokeObjectURL(url); }
 }
 
 /* Agenda+ — Faturas de cartão: pagamento, detalhe e parcelamento
@@ -5092,8 +5310,8 @@ function initPWA() {
   }
   const manifest = {
     name: "Agenda+ — Calendário, Tarefas e Finanças", short_name: "Agenda+", start_url: ".", display: "standalone",
-    background_color: "#0e1116", theme_color: "#3c62f5", lang: "pt-BR", orientation: "any",
-    icons: [{ src: "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='110' fill='#3c62f5'/><text x='256' y='352' font-size='300' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>A</text></svg>"), sizes: "512x512", type: "image/svg+xml", purpose: "any" }]
+    background_color: "#1b1512", theme_color: "#2f4842", lang: "pt-BR", orientation: "any",
+    icons: [{ src: "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='110' fill='#2f4842'/><text x='256' y='352' font-size='300' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>A</text></svg>"), sizes: "512x512", type: "image/svg+xml", purpose: "any" }]
   };
   const l = document.createElement("link");
   l.rel = "manifest";

@@ -15,7 +15,7 @@ function showCard(id) {
   if (!c || !isCard(c)) return;
   const r = cartaoResumo(c), cor = accColor(c);
   const paga = r.atual && r.atual.pay && r.atual.pay.paidAt;
-  showModal('<div class="mh"><h3><span class="accic" style="--ac:' + cor + '">' + accIcon(c) + "</span> " + esc(c.name) +
+  showModal('<div class="mh"><h3><span class="accic" style="--ac:' + cor + '">' + accIconH(c) + "</span> " + esc(c.name) +
     '</h3><button class="ic" data-close aria-label="Fechar">✕</button></div><div class="mb">' +
     '<div class="hint">Fecha dia ' + (c.closeDay || 28) + " · vence dia " + (c.dueDay || 5) +
     (c.payAccountId ? " · debita em " + esc(accName(c.payAccountId)) : " · conta de débito não definida") + "</div>" +
@@ -56,7 +56,7 @@ function showAccount(id) {
   const movs = cashMoves(de, ate).filter(m => m.accId === id).sort((a2, b2) => b2.date.localeCompare(a2.date));
   const saldo = (balanceByAccount(t0))[id] || 0;
   const f = monthFlow(id);
-  showModal('<div class="mh"><h3><span class="accic" style="--ac:' + accColor(a) + '">' + accIcon(a) + "</span> " + esc(a.name) +
+  showModal('<div class="mh"><h3><span class="accic" style="--ac:' + accColor(a) + '">' + accIconH(a) + "</span> " + esc(a.name) +
     '</h3><button class="ic" data-close aria-label="Fechar">✕</button></div><div class="mb">' +
     '<div class="stats" style="margin:0">' +
     stat("Saldo hoje", moneyC(saldo, cur), saldo >= 0 ? "pos" : "neg", "◎") +
@@ -178,7 +178,7 @@ function viewConfig() {
         (p[4] !== "BRL" ? ' <i class="natchip">' + p[4] + "</i>" : "") + "</button>").join("") + "</div>";
     h += '<div class="glabel"><span>Minhas contas · ' + ca.length + "</span></div>";
     h += ca.length ? '<div class="list">' + ca.map(a =>
-      '<div class="row" style="border-left-color:' + accColor(a) + '"><span class="accic sm">' + accIcon(a) + "</span>" +
+      '<div class="row" style="border-left-color:' + accColor(a) + '"><span class="accic sm" style="--ac:' + accColor(a) + '">' + accIconH(a) + "</span>" +
       '<div class="grow" data-open="accounts:' + a.id + '"><div class="t1">' + esc(a.name) + '</div><div class="t2"><span>' + ACC_LABEL(a.type) + "</span>" +
       "<span>· " + esc(accCur(a)) + "</span><span>· inicial " + moneyC(a.opening, accCur(a)) + (a.openingDate ? " em " + fmtBR(a.openingDate) : "") + "</span></div></div>" +
       '<button class="mini-btn" data-accdet="' + a.id + '" title="Extrato" aria-label="Extrato">🔍</button>' +
@@ -193,7 +193,7 @@ function viewConfig() {
       CARD_PRESETS.map((p, i) => '<button class="preset" data-cpreset="' + i + '" style="--ac:' + p[2] + '"><span>' + p[1] + "</span>" + esc(p[0]) + "</button>").join("") + "</div>";
     h += '<div class="glabel"><span>Meus cartões · ' + cs.length + "</span></div>";
     h += cs.length ? '<div class="list">' + cs.map(c =>
-      '<div class="row" style="border-left-color:' + accColor(c) + '"><span class="accic sm">' + accIcon(c) + "</span>" +
+      '<div class="row" style="border-left-color:' + accColor(c) + '"><span class="accic sm" style="--ac:' + accColor(c) + '">' + accIconH(c) + "</span>" +
       '<div class="grow" data-carddet="' + c.id + '"><div class="t1">' + esc(c.name) + '</div><div class="t2">' +
       "<span>fecha dia " + (c.closeDay || 28) + "</span><span>· vence dia " + (c.dueDay || 5) + "</span>" +
       "<span>· limite " + (c.limit ? money(c.limit) : "não informado") + "</span>" +

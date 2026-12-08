@@ -7,6 +7,8 @@ const ACC_ICON_DEF = {
   moeda: "💱", investimento: "📈", bloqueado: "🏛️", cartao: "💳"
 };
 const accIcon = a => (a && a.icon) || ACC_ICON_DEF[(a || {}).type] || "🏦";
+/* Ícone para HTML: a imagem própria da conta, se houver; senão o ícone padrão. */
+const accIconH = a => (a && a.img) ? '<img src="' + esc(a.img) + '" alt="">' : accIcon(a);
 const accColor = a => (a && a.color) || (isCard(a) ? "var(--out)" : "var(--brand)");
 
 /* Modelos prontos: nome, tipo, ícone, cor e moeda. Clicar preenche o formulário. */
@@ -24,7 +26,8 @@ const CARD_PRESETS = [
   ["Nubank", "💜", "#820ad1"], ["Inter", "🟠", "#ff7a00"], ["Itaú", "🔷", "#ec7000"],
   ["C6 Bank", "⬛", "#3a3a3a"], ["Will Bank", "💛", "#e0b000"], ["Outro cartão", "💳", "#e5484d"]
 ];
-const ICON_CHOICES = ["🏦", "💳", "💵", "👛", "🎒", "💱", "📈", "🏛️", "🐷", "🟠", "🟣", "🔷", "🌐", "⬛", "💜", "💛", "🪙", "🧾"];
+/* um de cada desenho (🟠 = disco na cor da conta) */
+const ICON_CHOICES = ["🏦", "💳", "💵", "👛", "🎒", "💱", "📈", "🏛️", "🐷", "🌐", "🪙", "🧾", "🛒", "🟠"];
 
 /* ---- moeda da conta ---- */
 const CUR_SYM = {

@@ -8,7 +8,7 @@
    · o resto usa CACHE PRIMEIRO, com atualização em segundo plano.
    Sem internet, tudo vem do cache: o app abre e funciona igual.
    Os dados do usuário NÃO passam por aqui: ficam no IndexedDB do navegador. */
-const VERSION = "agenda-plus-v6.1.1";
+const VERSION = "agenda-plus-v6.2.0";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest"];
 const SEMPRE_FRESCO = ["/", "/index.html", "/manifest.webmanifest"];
 

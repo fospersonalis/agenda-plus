@@ -2,6 +2,23 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [6.2.0] — Paleta nova, ícones próprios e imagem nas contas
+
+### Adicionado
+- **Imagem própria para contas e cartões**: no formulário da conta, "Usar
+  imagem própria" abre a galeria; a imagem é recortada num quadrado (160 px,
+  WebP), aparece no card, no detalhe e nas listas, e é salva no aparelho junto
+  com os dados (entra no backup). "Remover imagem" volta ao ícone.
+- **Ícones próprios** (SVG de traço único, `src/02b-icons.js`) no lugar dos
+  emojis coloridos em todo o app. O ícone herda a cor do texto, então segue o
+  tema e a cor da conta. Dentro de listas de seleção o emoji é apenas removido.
+
+### Mudou
+- **Paleta Miosotis** (Latte, Green Tea, Fresh Water, Berry, Smoothie, Caramel,
+  Pistachio, Ground Coffee) nos temas claro e escuro, com tons ajustados para
+  contraste de leitura ≥ 4,5:1. Novo ícone do app (A+ em Green Tea e Latte).
+- Título dos formulários concorda em gênero ("Nova conta", "Nova viagem").
+
 ## [6.1.1] — Finanças cabendo na tela do celular
 
 ### Corrigido
