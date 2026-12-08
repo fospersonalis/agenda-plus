@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1116">
+<title>Agenda+ — Calendário, Tarefas e Finanças</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234f7cff'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Agenda, tarefas e finanças pessoais num app só. Funciona offline; os dados ficam no seu aparelho.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Agenda+">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0BAMAAADP4xsBAAAAMFBMVEX////+///7/P+Sq/tEavo+ZPY9Y/Y8Yvc9YvU8YvU7YvU8YvQ6YPQ3V/MAAOoAAABgMG0qAAAIQklEQVR42u2bf2wT5xnHn/e9y8av5N4LRJA12I4DFRCbeqRTp4kQT7RVVwoLndqhFqZq0iCqKKXa+CFo1yJYq7RCaskmJX+sqjYqhaJQl4gJaetKm1STJmhd0pCqVRLbIQLEiO/MAmyx/e4P3w/bcZzz+bmqm/b+dfY5n3vy/Lrv+957hIMx+IN/nnxqOVVWQ+ljKYmcmhd64CQzvyImmm8ObeGucJMX7IyRC4KLvTo5xQqgedT1xNLw94N8xBbay5IvCKufdiXYdHRrz8EL9wXTEbA7qCd5tGnL8vnT0ONLDoaPTNgHAwDQ+rPClhffy0NPzt978cgnUO5oODvW3RrSLqR9d/1sGIEMww+lnj8FOejLde/vQyADDO87/1FLtkOmKvZ+eyngjNWvd4daTavPDA02I5Hh8427NpgOmdr05uYIFjpd8+V4yECf+PsXaUAbkRd+/5rua862PxbGQ4NwsktiGfQkfXwjYI7Gk5FQxiFPfoJLhsHhtzO+nux52YOLplu+agUQAeKx70Zw0emFR+MAFGBrfBMgj/H4GQDCJys2/xgbDfOnQiEK8U3V6GSoH4wD4cFfLA+jo4VTJxZQfmpAwbea+68r9FbVYAQfnd4YfUpMXpHAgaHOOUdGxyvCDqCF0HsUIooTVvM00NoBcGT4j1HuRBQB0hsVSsGh4aExyRmy6hL/4XIGHRunN4LOoMVPacQpX6cdiyIA9ThGpoJT6IDg4c6QuZ+uc8rqy/+lGfJ/9P8CWrT4u/PmHZSsR0Wn2sxpPT8awERf6smy+refYaLVG6ZYESqt/Q3pstRrfNtAN5vAw82IVqekqDn7Y9FU0KHkY6h5PfRsVldXrjyDiFYn3OaHxKiEiJZyJCdX8dDJNjXrjpFmr4TxMiTXziplAZrVFS/m3JuVq61o6L6RnMCpIz7EvM7JZYKX16kdSm6G8H1hpDByKZazyMPdaiWS1WSawFIYEnpod5V2DY0Yub0NCa1MaEiuuZxaKnUr6B9pUSTUw7Q4fo4TxqQ/mnE2ISxzQ+DS8QVBnLzWEpnXV2uthCk4DjGatXvOS1Rv2c+ioM1mLctGy65EyhB9KiipLlRhltoBEe2nB06Ax3qpUytlrkdT0quQu1QFAS3G9btLvSpVR7UPcYYgcfrHwhkLPZW+tc2BTKMiCz/sRwij0YuY2apJHCGMXG/WJCYxorr0Un+l/EJP6c2akPZ+6DJKfXZ1ZndWwBAcYpR5Vb0KYKSIBXVGLZc5q+0AWPkGsazOaGmarBR1Rq1qMhKTGICRIhbUGbWqyQhpDwAIXYzp6kwpE21oMp7XB5VrrWWiDU0m1d8EALinWvsv1GFf2XnN9AR5AwBgrp4ipNy8NjWZ4VluVZ2JFjUZSSxtAQAQE+7MxWZXZ9SiJiPkYOagU08RKDNDhnZrQpKT/Ftl5PYzZaGVCY+WIF6t9fu9qkV1NouvH+nTbGSL39c69aGQHsh/loNOrtI0GSSY3vtvu0e1Uj9SXJ2JFrW1MvhAXvYBm2UiVhw91KNz0tM3SSjia5/ZR6sTbn0uam7t0C+SuFmJsvYEI7grZqkdSqRIpc5S6qI1TVbw7CylTi1pshlGcXVWFN3/66pip6NXd9ov9OLzw1nUGbWiyWaM42/solNStDi6auyc7bzWy5zkOkafmjLbJWOWOS/sVUVsH7CHNss878GQvjkqcVOyabWhydiiPLTeajmxh062nRnVhUJbNjs9954MOl29ry5gy2oeNQ7fyY4Y38WtrJ2JFjQZifkWZhuXUjXBAMq3dip28trQZBklaQ5TUxZVZ9SCJuMzzq2JvWo0NZnkzVtZadYFQ9GWTYs1a73oloRyT00dIlkT6vPhkh3CZ+5/JEttn9u/tdQM+aJH02Q0sTUvDcSP9RSJLNtZs2PuIyVabWgyINPSoF9PETq6uO0vlwIlWt3yMcks2sgFLi8nZK0l3vmrd/hXdcFSVhaS6/z6oa8536yUz3huu/6DtEf8w0ApVhO1ST+sLeDHpqyAxqhUkkOE7nf0w2sDRU7usdFDVu3XjxYFZj5ZodhAC/cXKWLj5MDVb/KjzMJtJgy3MkcXQAhgolOXtgPsBQCo2A7/7ggioofadmvd5oACc17ts/W8sbDR636mZIQ39QDAd/wBNHR/rnYSLuat/An2d2S6e6tlWZYUAOKVZXIrdnsJkq+TLcYjFT4CAJ58If+NfPpPFJcnB8TQkk/oYhe9Gf1HPQDpsT/1oeX12u3bRsz5Km1SEEvmy2XLACbCaUp+CACd+fsNykHfaWcAe8IApJMAP7Ae0WqxU9H69bXXC+y/KKvz3av3a3b/17yrxePcHrOPnELX0bUOmU37xVR53vY9HgSXWGgtO1zuHrOUnPZCbQc4sMdM7AqMjLmZIxmy6njTw08XkqqU/O10mfC+Q//qKIBOj4uLYmWif7B/USGjXXeLLrVMj8wg4KSvaNqpkolQ0uhIzdBeRq/4nTF6YJcIngonyIQClRcfcwJd+1w1FT2qE2iJBum8hBNxpL3utyh51M8ccPVADaNw/I8d+OiVqzYABfn0BD56tFEGwiG4pwb7fQjh3e4FQAGOy6exjb5L3gBAAeT7PkXOEXrjl3Jmjt26ZxDZ6t7u+RmJ8/aaXlxyY8OTmnqat2RFADWIh597S0OT3/3kMCZ6xfeeYLqc/KmwAvGW4Dnc2WTIyYrTP38XLUno9bvvynorc8PKxj4stK/32JksEVxx+eU7DTjkNS+1tbRm6+u6y+vb12CQG9rvXfdhrnSveSjwPAK74axw5NGv70VmJ1+/dvKlcQdfdUd/Qf8/aWP8J3Gsa6cAAAAASUVORK5CYII=">
+<style>
+/* @CSS */
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Ir para o conteúdo</a>
+<div id="app">
+  <header>
+    <div class="brand"><span class="logo">A</span><span class="hide-m">Agenda+</span></div>
+    <div class="nav-date">
+      <button class="ic" id="prev" title="Período anterior" aria-label="Período anterior">‹</button>
+      <button class="ic" id="today" title="Ir para hoje" aria-label="Ir para hoje">•</button>
+      <button class="ic" id="next" title="Próximo período" aria-label="Próximo período">›</button>
+    </div>
+    <div class="per" id="period" role="status" aria-live="polite">—</div>
+    <div class="seg hide-m" id="viewseg" role="group" aria-label="Visão do calendário">
+      <button data-v="mes" class="on">Mês</button>
+      <button data-v="semana">Semana</button>
+      <button data-v="dia">Dia</button>
+    </div>
+    <div class="spacer"></div>
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" placeholder="Buscar em tudo…" autocomplete="off" aria-label="Buscar em compromissos, tarefas, lançamentos e viagens">
+    </div>
+    <button class="ic hide-m" id="theme" title="Alternar tema claro e escuro" aria-label="Alternar tema claro e escuro">◐</button>
+    <button class="ic hide-m" id="menu" title="Dados, backup e ajustes" aria-label="Dados, backup e ajustes" aria-haspopup="dialog">⋯</button>
+    <button class="btn" id="new" aria-label="Criar novo item">+<span class="hide-m"> Novo</span></button>
+  </header>
+
+  <aside aria-label="Navegação e resumo">
+    <div class="navlist" id="nav" role="navigation" aria-label="Seções">
+      <button data-v="mes" class="on"><span class="em">🗓️</span> Calendário</button>
+      <button data-v="dia"><span class="em">📌</span> Meu dia</button>
+      <button data-v="tarefas"><span class="em">✅</span> Tarefas</button>
+      <button data-v="financeiro"><span class="em">💰</span> Financeiro</button>
+      <button data-v="viagens"><span class="em">✈️</span> Viagens</button>
+      <button data-v="relatorios"><span class="em">📊</span> Relatórios</button>
+      <button data-v="config"><span class="em">⚙️</span> Configurações</button>
+    </div>
+    <div>
+      <div class="mini" id="mini"></div>
+    </div>
+    <div>
+      <div class="sect">Legenda</div>
+      <div class="legend">
+        <div><i class="dot" style="background:var(--brand)"></i> Compromisso</div>
+        <div><i class="dot" style="background:var(--task)"></i> Tarefa</div>
+        <div><i class="dot" style="background:var(--in)"></i> A receber / recebido</div>
+        <div><i class="dot" style="background:var(--out)"></i> A pagar / pago</div>
+        <div><i class="dot" style="background:var(--trip)"></i> Viagem</div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <div class="hint" style="padding:0 6px 4px">Dados salvos apenas neste dispositivo (IndexedDB). Faça backup em <b>⋯ → Exportar</b>.</div>
+  </aside>
+
+  <main id="main" tabindex="-1"></main>
+
+  <button class="fab" id="fab" aria-label="Criar item ou abrir a paleta de comandos">+</button>
+  <nav class="bottomnav" id="bnav" aria-label="Seções">
+    <button data-v="mes" class="on"><span class="em">🗓️</span>Mês</button>
+    <button data-v="dia"><span class="em">📌</span>Dia</button>
+    <button data-v="tarefas"><span class="em">✅</span>Tarefas</button>
+    <button data-v="financeiro"><span class="em">💰</span>Finanças</button>
+    <button data-v="viagens"><span class="em">✈️</span>Viagens</button>
+    <button data-v="relatorios"><span class="em">📊</span>Relat.</button>
+    <button data-v="config"><span class="em">⚙️</span>Config.</button>
+  </nav>
+</div>
+
+<div class="ov" id="ov"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* @JS */
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "name": "agenda-plus",
+  "version": "6.1.1",
+  "private": true,
+  "type": "module",
+  "description": "Calendário + lista de tarefas + gestão financeira pessoal. Offline-first (IndexedDB), PWA instalável e pronto para empacotar com Capacitor.",
+  "author": "Felipe",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check",
+    "dev": "node build.mjs && npx --yes serve . -l 5173",
+    "start": "npx --yes serve . -l 5173",
+    "lint": "node build.mjs --js && eslint dist/app.js src sw.js build.mjs tests",
+    "test": "node build.mjs && node tests/run.mjs",
+    "test:unit": "node tests/unit.mjs",
+    "test:all": "npm run lint && npm run test:unit && npm test",
+    "test:setup": "npm install && npx playwright install chromium",
+    "cap:init": "npx cap init \"Agenda+\" br.dev.agendaplus --web-dir=.",
+    "cap:android": "npx cap add android && npx cap sync android",
+    "cap:ios": "npx cap add ios && npx cap sync ios",
+    "cap:sync": "npx cap sync"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@eslint/js": "^9.12.0",
+    "eslint": "^9.12.0",
+    "playwright": "^1.47.0"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+android/
+ios/
+.DS_Store
+Thumbs.db
+*.log
+backups/
+test-results/
+playwright-report/
