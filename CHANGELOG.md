@@ -2,6 +2,15 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [6.3.1] — Cabeçalho no celular e barra de baixo
+
+### Mudou
+- **Celular em pé**: o título do período (ex.: "Sábado, 12 de dezembro de
+  2026") fica na primeira linha; navegação, busca e "+" vão para a linha de
+  baixo, com a busca ocupando o espaço livre. Deitado, continua tudo numa linha.
+- **Barra de baixo**: o item ativo ganha uma pílula preenchida em Green Tea com
+  o ícone claro e o texto em negrito.
+
 ## [6.3.0] — Investimentos e Patrimônio
 
 ### Adicionado

@@ -1,6 +1,6 @@
 {
   "name": "agenda-plus",
-  "version": "6.3.0",
+  "version": "6.3.1",
   "private": true,
   "type": "module",
   "description": "Calendário + lista de tarefas + gestão financeira pessoal. Offline-first (IndexedDB), PWA instalável e pronto para empacotar com Capacitor.",
