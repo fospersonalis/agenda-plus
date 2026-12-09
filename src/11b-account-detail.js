@@ -232,7 +232,7 @@ function viewConfig() {
       '<button class="btn sm ghost" id="cfgtheme">◐ Alternar tema</button>' +
       '<button class="btn sm ghost" id="cfgpin">🔒 PIN de acesso</button>' +
       '<button class="btn sm ghost" id="cfgcofre">🛡️ Cofre cifrado</button></div>', "");
-    h += '<div style="height:12px"></div>' + card("💾 Dados", "", '<div class="accbtns" style="flex-wrap:wrap">' +
+    h += '<div style="height:12px"></div>' + card("💾 Dados", "", statusDadosHTML() + '<div class="accbtns" style="flex-wrap:wrap">' +
       '<button class="btn sm ghost" id="cfgexp">⤓ Exportar backup</button>' +
       '<button class="btn sm ghost" id="cfgimp">⤒ Importar backup</button>' +
       '<button class="btn sm ghost" id="cfgsync">🔄 Sincronizar por pasta</button>' +

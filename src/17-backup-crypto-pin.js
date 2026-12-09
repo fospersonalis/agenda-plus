@@ -7,6 +7,27 @@ const temCrypto = () => !!(window.crypto && window.crypto.subtle);
 const diasDesdeBackup = () => { const d = LS_GET("ap-lastbackup"); return d ? Math.floor((pd(TODAY()) - pd(d)) / 86400000) : null; };
 const avisoBackupDias = () => +(LS_GET("ap-backup-dias") || 7);
 
+/* Pede ao navegador para não apagar os dados quando faltar espaço.
+   No Android o Chrome concede sozinho para apps instalados/usados com frequência. */
+let PERSISTE = null;
+async function pedePersistencia() {
+  try {
+    if (!navigator.storage || !navigator.storage.persist) return;
+    PERSISTE = await navigator.storage.persisted();
+    if (!PERSISTE) PERSISTE = await navigator.storage.persist();
+  } catch (e) { }
+}
+function statusDadosHTML() {
+  const d = diasDesdeBackup();
+  const item = (ok, txt) => '<div class="stline"><span class="' + (ok ? "pos" : "neg") + '">' + (ok ? "✓" : "!") + "</span> " + txt + "</div>";
+  return '<div class="ststatus">' +
+    (PERSISTE === null ? item(false, "Não consegui confirmar se o armazenamento é permanente neste navegador.")
+      : item(PERSISTE, PERSISTE ? "Armazenamento permanente: o Android não apaga os dados para liberar espaço."
+        : "Armazenamento comum: se o celular ficar sem espaço, o navegador pode apagar os dados. Instale o app e use-o com frequência; o pedido é refeito a cada abertura.")) +
+    item(d !== null && d < avisoBackupDias(), d === null ? "Nenhum backup feito ainda." : "Último backup há " + d + " dia(s).") +
+    (typeof window.showDirectoryPicker === "function" ? "" : item(false, "A sincronização por pasta só funciona no Chrome do computador. No celular, use o backup pelo Compartilhar (Google Drive).")) +
+    "</div>";
+}
 function backupBar() {
   const d = diasDesdeBackup(), lim = avisoBackupDias();
   const total = S.data.finance.length + S.data.events.length + S.data.tasks.length;
@@ -66,6 +87,7 @@ function exportarBackup() {
     (podeCifrar ? '<div id="senhabox" style="display:none">' + fld("Senha", '<input type="password" id="bksenha" placeholder="mínimo 8 caracteres">') +
       '<div class="hint">Sem a senha o arquivo não pode ser recuperado — nem por mim, nem por você. Guarde-a em um gerenciador de senhas.</div></div>'
       : '<div class="hint">A criptografia precisa de contexto seguro (https ou localhost). Abrindo o arquivo direto do disco, só o backup simples está disponível.</div>') +
+    (navigator.canShare ? '<label class="switch"><input type="checkbox" id="bkshare" checked> Enviar pelo Compartilhar do Android (Google Drive, WhatsApp, e-mail…) em vez de só baixar</label>' : "") +
     '</div><div class="mf"><button class="btn ghost" data-close>Cancelar</button><button class="btn" id="okbk">Exportar</button></div>');
   MD().querySelectorAll("[data-close]").forEach(b => b.onclick = closeModal);
   const cb = MD().querySelector("#cifrar");
@@ -79,7 +101,11 @@ function exportarBackup() {
       conteudo = JSON.stringify(await cifra(JSON.stringify(payload), senha), null, 2);
       nome = "agenda-backup-" + TODAY() + ".cifrado.json";
     } else conteudo = JSON.stringify(payload, null, 2);
-    download(nome, conteudo);
+    const arq = typeof File === "function" ? new File([conteudo], nome, { type: "application/json" }) : null;
+    if (MD().querySelector("#bkshare") && MD().querySelector("#bkshare").checked && arq && navigator.canShare && navigator.canShare({ files: [arq] })) {
+      try { await navigator.share({ files: [arq], title: "Backup do Agenda+", text: "Backup do Agenda+ de " + fmtBR(TODAY()) }); }
+      catch (e) { if (e && e.name === "AbortError") return toast("Compartilhamento cancelado; o backup não foi salvo."); download(nome, conteudo); }
+    } else download(nome, conteudo);
     LS_SET("ap-lastbackup", TODAY());
     closeModal(); render(); toast("Backup exportado.");
   };
@@ -139,39 +165,133 @@ function confirmaImport(v, nome) {
   };
 }
 
-/* ---- PIN de tela ---- */
+/* ---- PIN de tela ----
+   v2: sal aleatório + PBKDF2 (200 mil voltas), espera crescente depois de 5 erros,
+   código de recuperação (guardado só como hash) e trava automática quando o app
+   fica em segundo plano. Continua sendo uma TRANCA DE TELA: não cifra o banco. */
+const PIN_ITER = 200000;
+async function pbkdf2B64(texto, salt) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(texto), "PBKDF2", false, ["deriveBits"]);
+  return b64(await crypto.subtle.deriveBits({ name: "PBKDF2", salt: salt, iterations: PIN_ITER, hash: "SHA-256" }, base, 256));
+}
+async function hashNovo(texto) { const salt = crypto.getRandomValues(new Uint8Array(16)); return { salt: b64(salt), hash: await pbkdf2B64(texto, salt) }; }
+const pinCfg = () => { try { return JSON.parse(LS_GET("ap-pin2") || "null"); } catch (e) { return null; } };
+const pinDefinido = () => !!(pinCfg() || LS_GET("ap-pin"));
+async function pinConfere(v) {
+  const c = pinCfg();
+  if (c) return (await pbkdf2B64(v, deb64(c.salt))) === c.hash;
+  const velho = LS_GET("ap-pin");
+  if (velho && (await sha256(v + "|agendaplus")) === velho) {   /* migra o PIN antigo para o formato novo */
+    LS_SET("ap-pin2", JSON.stringify(Object.assign({ v: 2 }, await hashNovo(v))));
+    try { localStorage.removeItem("ap-pin"); } catch (e) { }
+    return true;
+  }
+  return false;
+}
+const pinFalhas = () => { try { return JSON.parse(LS_GET("ap-pin-falhas") || '{"n":0,"ate":0}'); } catch (e) { return { n: 0, ate: 0 }; } };
+function registraFalha() {
+  const f = pinFalhas(); f.n++;
+  if (f.n >= 5) f.ate = Date.now() + Math.min(15 * 60, 30 * Math.pow(2, f.n - 5)) * 1000;
+  LS_SET("ap-pin-falhas", JSON.stringify(f)); return f;
+}
+const gerarCodigoRec = () => {
+  const alfa = "ABCDEFGHJKMNPQRSTVWXYZ23456789", r = crypto.getRandomValues(new Uint8Array(16));
+  return Array.from(r, x => alfa[x % alfa.length]).join("").replace(/(.{4})(?=.)/g, "$1-");
+};
+const normCodigo = t => String(t || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+/* minutos em segundo plano antes de trancar: 0 = ao sair, -1 = nunca */
+const pinTravaMin = () => { const v = LS_GET("ap-pin-trava"); return v === null ? 1 : +v; };
+let TRANCADO = false, SAIU_EM = 0;
 function telaBloqueio() {
+  if (TRANCADO || document.getElementById("lockscreen")) return;
+  TRANCADO = true;
   const ov = document.createElement("div");
   ov.id = "lockscreen";
   ov.innerHTML = '<div class="lockbox"><div class="locklogo">A</div><h2>Agenda+</h2>' +
     '<form id="frmpin"><input type="password" inputmode="numeric" name="pin" placeholder="PIN" autocomplete="off" autofocus>' +
-    '<button class="btn" type="submit">Entrar</button></form><div class="hint" id="pinerr"></div></div>';
+    '<button class="btn" type="submit">Entrar</button></form><div class="hint" id="pinerr" aria-live="polite"></div>' +
+    '<button type="button" class="btn sm ghost" id="pinesq">Esqueci o PIN</button></div>';
   document.body.appendChild(ov);
-  ov.querySelector("#frmpin").onsubmit = async (e) => {
+  const err = ov.querySelector("#pinerr"), frm = ov.querySelector("#frmpin");
+  const espera = () => { const f = pinFalhas(), s = Math.ceil((f.ate - Date.now()) / 1000); return s > 0 ? s : 0; };
+  const mostraEspera = () => { const s = espera(); if (s) err.textContent = "Muitas tentativas. Tente de novo em " + (s >= 60 ? Math.ceil(s / 60) + " min" : s + " s") + "."; return s; };
+  mostraEspera();
+  frm.onsubmit = async (e) => {
     e.preventDefault();
-    const v = String(new FormData(e.target).get("pin") || "");
-    if ((await sha256(v + "|agendaplus")) === LS_GET("ap-pin")) { ov.remove(); scheduleReminders(); }
-    else { ov.querySelector("#pinerr").textContent = "PIN incorreto."; e.target.reset(); e.target.pin.focus(); }
+    if (mostraEspera()) return;
+    const v = String(new FormData(frm).get("pin") || "");
+    if (await pinConfere(v)) {
+      LS_SET("ap-pin-falhas", '{"n":0,"ate":0}');
+      ov.remove(); TRANCADO = false; scheduleReminders();
+    } else {
+      const f = registraFalha();
+      if (!mostraEspera()) err.textContent = "PIN incorreto." + (f.n >= 3 && f.n < 5 ? " Depois de 5 erros o app espera um pouco." : "");
+      frm.reset(); frm.pin.focus();
+    }
+  };
+  ov.querySelector("#pinesq").onclick = () => {
+    const c = pinCfg();
+    if (!c || !c.rec) { err.innerHTML = "Este PIN não tem código de recuperação. Sem ele, o único jeito é apagar os dados do app nas configurações do Android (e restaurar um backup)."; return; }
+    frm.innerHTML = '<input name="rec" placeholder="Código de recuperação" autocomplete="off" style="width:230px;letter-spacing:1px;text-transform:uppercase"><button class="btn" type="submit">Usar</button>';
+    err.textContent = "Digite o código que você guardou ao criar o PIN.";
+    frm.onsubmit = async (e) => {
+      e.preventDefault();
+      if (mostraEspera()) return;
+      const t = normCodigo(new FormData(frm).get("rec"));
+      if (t && (await pbkdf2B64(t, deb64(c.rec.salt))) === c.rec.hash) {
+        try { localStorage.removeItem("ap-pin2"); localStorage.removeItem("ap-pin"); } catch (x) { }
+        LS_SET("ap-pin-falhas", '{"n":0,"ate":0}');
+        ov.remove(); TRANCADO = false; scheduleReminders();
+        toast("PIN removido. Crie um novo em Configurações → PIN de acesso.");
+      } else { registraFalha(); if (!mostraEspera()) err.textContent = "Código incorreto."; }
+    };
   };
 }
+/* trava ao voltar depois de X minutos em segundo plano */
+document.addEventListener("visibilitychange", () => {
+  if (!pinDefinido() || (typeof vaultLigado === "function" && vaultLigado())) return;
+  if (document.visibilityState === "hidden") { SAIU_EM = Date.now(); if (pinTravaMin() === 0) telaBloqueio(); return; }
+  const m = pinTravaMin();
+  if (m > 0 && SAIU_EM && Date.now() - SAIU_EM >= m * 60000) telaBloqueio();
+});
+function mostraCodigoRec(cod) {
+  showModal('<div class="mh"><h3>🔑 Código de recuperação</h3></div><div class="mb">' +
+    '<div class="hint">Se você esquecer o PIN, este código destrava o app. Ele aparece <b>só agora</b>: guarde no Gerenciador de Senhas do Google, numa nota segura ou anotado em papel.</div>' +
+    '<div class="reccode" id="reccode">' + esc(cod) + "</div>" +
+    '</div><div class="mf"><button class="btn ghost" id="reccopy">Copiar</button><button class="btn" data-close>Já guardei</button></div>');
+  MD().querySelector("[data-close]").onclick = closeModal;
+  MD().querySelector("#reccopy").onclick = async () => { try { await navigator.clipboard.writeText(cod); toast("Código copiado."); } catch (e) { toast("Não consegui copiar; anote o código."); } };
+}
 function configPin() {
-  const tem = !!LS_GET("ap-pin");
+  const tem = pinDefinido(), trava = pinTravaMin();
   if (!temCrypto()) return toast("O PIN precisa de https ou localhost.");
   showModal('<div class="mh"><h3>🔒 PIN de acesso</h3><button class="ic" data-close>✕</button></div>' +
     '<form id="frmcp"><div class="mb">' +
-    '<div class="hint">O PIN <b>tranca a tela</b> ao abrir o app. Ele não criptografa o banco: quem tiver acesso ao navegador do dispositivo ainda alcança os dados. Para proteger o arquivo que sai daqui, use a exportação com senha.</div>' +
+    '<div class="hint">O PIN <b>tranca a tela</b> ao abrir o app e quando ele volta do segundo plano. Ele não criptografa o banco: para isso existe o Cofre cifrado. Depois de 5 erros o app passa a esperar antes de aceitar novas tentativas.</div>' +
     (tem ? fld("PIN atual", '<input type="password" name="atual" inputmode="numeric" required>') : "") +
-    fld(tem ? "Novo PIN (vazio para remover)" : "Novo PIN (4 a 8 dígitos)", '<input type="password" name="novo" inputmode="numeric" maxlength="8">') +
+    fld(tem ? "Novo PIN (vazio para manter; ou marque remover)" : "Novo PIN (4 a 8 dígitos)", '<input type="password" name="novo" inputmode="numeric" maxlength="8">') +
+    fld("Trancar quando o app ficar em segundo plano por", '<select name="trava">' + [[0, "Qualquer tempo (tranca ao sair)"], [1, "1 minuto"], [5, "5 minutos"], [15, "15 minutos"], [-1, "Nunca (só ao abrir)"]]
+      .map(x => '<option value="' + x[0] + '"' + (x[0] === trava ? " selected" : "") + ">" + x[1] + "</option>").join("") + "</select>") +
+    (tem ? '<label class="switch"><input type="checkbox" name="remover"> Remover o PIN</label>' : "") +
     '</div><div class="mf"><button type="button" class="btn ghost" data-close>Cancelar</button><button type="submit" class="btn">Salvar</button></div></form>');
   MD().querySelectorAll("[data-close]").forEach(b => b.onclick = closeModal);
   MD().querySelector("#frmcp").onsubmit = async (e) => {
     e.preventDefault();
     const fd = new FormData(e.target), novo = String(fd.get("novo") || "");
-    if (tem && (await sha256(String(fd.get("atual") || "") + "|agendaplus")) !== LS_GET("ap-pin")) return toast("PIN atual incorreto.");
-    if (!novo) { try { localStorage.removeItem("ap-pin"); } catch (x) { } closeModal(); return toast("PIN removido."); }
-    if (novo.length < 4) return toast("Use pelo menos 4 dígitos.");
-    LS_SET("ap-pin", await sha256(novo + "|agendaplus"));
-    closeModal(); toast("PIN definido.");
+    if (tem) {
+      const f = pinFalhas();
+      if (f.ate > Date.now()) return toast("Muitas tentativas. Espere um pouco.");
+      if (!(await pinConfere(String(fd.get("atual") || "")))) { registraFalha(); return toast("PIN atual incorreto."); }
+      LS_SET("ap-pin-falhas", '{"n":0,"ate":0}');
+    }
+    LS_SET("ap-pin-trava", String(fd.get("trava")));
+    if (tem && fd.get("remover")) { try { localStorage.removeItem("ap-pin2"); localStorage.removeItem("ap-pin"); } catch (x) { } closeModal(); return toast("PIN removido."); }
+    if (!novo) { closeModal(); return toast(tem ? "Ajuste salvo." : "Informe um PIN."); }
+    if (!/^\d{4,8}$/.test(novo)) return toast("Use de 4 a 8 dígitos.");
+    const cod = gerarCodigoRec();
+    LS_SET("ap-pin2", JSON.stringify(Object.assign({ v: 2 }, await hashNovo(novo), { rec: await hashNovo(normCodigo(cod)) })));
+    try { localStorage.removeItem("ap-pin"); } catch (x) { }
+    closeModal(); toast("PIN definido."); mostraCodigoRec(cod);
   };
 }
 

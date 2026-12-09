@@ -2,6 +2,24 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [6.4.0] — Onda 1, bloco A: proteção dos dados
+
+### Adicionado
+- **Armazenamento permanente**: ao abrir, o app pede ao navegador para não
+  apagar os dados quando faltar espaço; o status aparece em Configurações → Dados.
+- **Trava ao sair do app**: com PIN, o app tranca de novo quando volta do
+  segundo plano depois do tempo escolhido (ao sair, 1, 5 ou 15 min, ou nunca).
+- **Código de recuperação do PIN** (16 caracteres, mostrado uma vez) e botão
+  "Esqueci o PIN" na tela de bloqueio.
+- **Backup pelo Compartilhar do Android** (Google Drive, WhatsApp, e-mail).
+- Status dos dados em Configurações: armazenamento, dias desde o último backup
+  e aviso de que a sincronização por pasta só existe no Chrome do computador.
+
+### Mudou
+- **PIN mais forte**: sal aleatório + PBKDF2 (200 mil voltas) no lugar de
+  SHA-256 com texto fixo; o PIN antigo é convertido no primeiro acesso. Depois
+  de 5 erros o app espera 30 s, dobrando a cada erro (até 15 min).
+
 ## [6.3.2] — Ícone novo chega ao app instalado
 
 ### Corrigido

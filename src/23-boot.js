@@ -109,7 +109,8 @@ function initPWA() {
   try { await migrateAccounts(); await migrateCats(); await runRecurrences(); } catch (e) { }
   try { await loadUndo(); await purgeTrash(30); } catch (e) { }
   bindGlobal();
-  if (!vaultLigado() && LS_GET("ap-pin") && temCrypto()) telaBloqueio();
+  if (!vaultLigado() && pinDefinido() && temCrypto()) telaBloqueio();
+  pedePersistencia();
   setView("mes");
   setTimeout(notifyDue, 1500);
   /* cotação do dia em segundo plano: se estiver velha ou faltando, tenta baixar */

@@ -488,3 +488,9 @@ main{overflow:auto;padding:14px;position:relative}
   .bottomnav button:active .em{background:var(--brand-soft)}
   .bottomnav button.on:active .em{background:var(--brand)}
 }
+
+/* ---- PIN, recuperação e status dos dados ---- */
+.reccode{font:700 20px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:1.5px;text-align:center;padding:14px;margin:12px 0;border:1px dashed var(--brand);border-radius:12px;background:var(--brand-soft);color:var(--brand);word-break:break-all}
+.ststatus{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;font-size:13px}
+.stline span{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-weight:800;font-size:11px;background:var(--panel-2);margin-right:4px}
+.lockbox .btn.ghost{margin-top:4px}
