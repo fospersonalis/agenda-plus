@@ -232,7 +232,7 @@ async function saveForm(fd, type, id) {
   }
   if (type === "fin") {
     const amount = Math.round((+g("amount") || 0) * 100) / 100;
-    const base = { kind: g("kind") || "despesa", desc: g("desc"), amount: amount, due: g("due"), cat: g("cat"), accountId: g("accountId"), account: accName(g("accountId")), toAccountId: g("toAccountId"), tripId: g("tripId"), notes: g("notes") };
+    const base = { kind: g("kind") || "despesa", desc: g("desc"), amount: amount, due: g("due"), cat: g("cat"), accountId: g("accountId"), account: accName(g("accountId")), toAccountId: g("toAccountId"), tripId: g("tripId"), notes: g("notes"), metodo: g("metodo") || "", revisar: false };
     if (!base.desc || !base.due || !amount) return toast("Preencha descrição, valor e vencimento.");
     if (base.kind === "transf") {
       base.cat = ""; base.tripId = ""; base.myShare = 100;

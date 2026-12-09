@@ -9,7 +9,7 @@ const globaisNavegador = {
   localStorage: "readonly", sessionStorage: "readonly", indexedDB: "readonly", crypto: "readonly",
   console: "readonly", setTimeout: "readonly", clearTimeout: "readonly", setInterval: "readonly",
   clearInterval: "readonly", fetch: "readonly", alert: "readonly", confirm: "readonly",
-  Blob: "readonly", Image: "readonly", NodeFilter: "readonly", MutationObserver: "readonly", File: "readonly", FileReader: "readonly", FormData: "readonly", URL: "readonly",
+  Blob: "readonly", history: "readonly", Image: "readonly", NodeFilter: "readonly", MutationObserver: "readonly", File: "readonly", FileReader: "readonly", FormData: "readonly", URL: "readonly",
   Notification: "readonly", Intl: "readonly", TextEncoder: "readonly", TextDecoder: "readonly",
   btoa: "readonly", atob: "readonly", matchMedia: "readonly", Touch: "readonly",
   KeyboardEvent: "readonly", Event: "readonly", TouchEvent: "readonly", caches: "readonly", self: "readonly",

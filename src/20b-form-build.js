@@ -57,6 +57,7 @@ function openForm(type, id, presets) {
     body += '<div class="g2">' + fld("Categoria", '<select name="cat" id="catsel">' + catOptions(o.cat, kind) + "</select>") +
       fld("Conta / cartão", accountOptions(o.accountId)) + "</div>";
     body += '<div id="transfbox" style="' + (kind === "transf" ? "" : "display:none") + '">' + fld("Transferir para a conta", accountOptions(o.toAccountId, "toAccountId")) + "</div>";
+    body += fld("Meio de pagamento", '<select name="metodo">' + metodoOptions(o.metodo) + "</select>");
     body += '<div class="hint" id="acchint"></div>';
     body += fld("Viagem vinculada", tripOptions(o.tripId));
     body += '<label class="switch"><input type="checkbox" id="fxon"' + (o.fxAmount ? " checked" : "") + "> Compra em moeda estrangeira</label>";

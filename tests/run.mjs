@@ -873,6 +873,31 @@ teste("investimentos: preço médio, venda, proventos, caixa e patrimônio", asy
   igual(r.cls.join(","), "fii,bdr,cripto,exterior,acao", "classe pelo ticker");
 });
 
+
+teste("captura do banco: notificações, link e fila de revisão", async (p) => {
+  const r = await p.evaluate(async () => {
+    const q = (t) => { const x = parseBanco(t); return x ? [x.kind, x.amount, x.desc, x.metodo].join("|") : null; };
+    const out = {
+      compra: q("Compra aprovada no seu cartão final 1234 de R$ 45,90 em 12/12 às 10:30, em PADARIA PAO QUENTE."),
+      pixIn: q("Você recebeu um Pix de R$ 250,00 de MARIA DA SILVA."),
+      pixOut: q("Inter: Pix enviado de R$ 80,00 para João Souza"),
+      salario: q("Seu salário de R$ 5.300,00 foi creditado na conta"),
+      nada: q("Seu código de acesso é 123456"),
+    };
+    await dbPut("finance", { id: "t-rev", kind: "despesa", desc: "Teste revisão", amount: 10, due: TODAY(), cat: "Outros", accountId: cashAccounts()[0].id, revisar: true });
+    await loadAll();
+    out.fila = paraRevisar().some((f) => f.id === "t-rev");
+    await dbDelHard("finance", "t-rev"); await loadAll();
+    return out;
+  });
+  igual(r.compra, "despesa|45.9|Padaria Pao Quente|credito", "compra no cartão");
+  igual(r.pixIn, "receita|250|Maria da Silva|pix", "Pix recebido");
+  igual(r.pixOut, "despesa|80|João Souza|pix", "Pix enviado");
+  igual(r.salario, "receita|5300|Salário|", "salário creditado");
+  igual(r.nada, null, "texto sem valor em reais é ignorado");
+  ok(r.fila, "lançamento com revisar:true entra na fila");
+});
+
 /* ============================ RUNNER ============================ */
 const { srv, url } = await servidor();
 /* Em máquinas onde o Chromium do Playwright já está instalado, basta launch().

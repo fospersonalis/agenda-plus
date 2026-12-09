@@ -80,6 +80,7 @@ function viewDay() {
     stat("Pendências", pend.length + (pend.length === 1 ? " conta" : " contas"), pend.length ? "wrn" : "", "!") +
     "</div>";
 
+  h += cardRevisar();
   h += '<div class="daywrap"><div style="display:flex;flex-direction:column;gap:12px">';
   h += card("📅 Compromissos", ev.length, ev.map(rowEv).join("") || empty("Nenhum compromisso neste dia."), '<button class="btn sm ghost" data-newtype="event">+ Compromisso</button>');
   h += card("✅ Tarefas", tk.length ? tk.filter(t => !t.done).length + "/" + tk.length : 0, tk.map(rowTk).join("") || empty("Nenhuma tarefa para hoje."), '<button class="btn sm ghost" data-newtype="task">+ Tarefa</button>');

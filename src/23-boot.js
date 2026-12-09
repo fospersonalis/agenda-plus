@@ -112,6 +112,7 @@ function initPWA() {
   if (!vaultLigado() && pinDefinido() && temCrypto()) telaBloqueio();
   pedePersistencia();
   setView("mes");
+  rotaURL();
   setTimeout(notifyDue, 1500);
   /* cotação do dia em segundo plano: se estiver velha ou faltando, tenta baixar */
   setTimeout(() => { const h = fxIdade(); if (fxFaltando().length || h === null || h > 6) fxFetch(true).then(n => { if (n) render(); }); }, 1800);

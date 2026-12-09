@@ -2,6 +2,23 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [6.5.0] — Onda 1, bloco B: entrada rápida
+
+### Adicionado
+- **Colar do banco** (`src/15b-bank-capture.js`): cole a notificação, o SMS ou
+  o comprovante e o app separa valor, loja/pessoa, data, meio de pagamento e
+  conta (cartão quando é crédito). Dá para "Lançar" ou "Lançar e revisar depois".
+- **Fila "Para revisar"** no Meu dia: lançamentos que chegam pelo banco, por
+  link ou pela importação de extrato; ajuste a categoria e confirme um a um ou
+  todos de uma vez.
+- **Links que abrem o app já no ponto certo** (para atalhos e Tasker/MacroDroid):
+  `?banco=<texto>`, `?add=<texto>` (entrada rápida), `?novo=despesa|receita|tarefa|compromisso`
+  e `#dia`, `#financeiro`, `#investimentos`, `#config`…
+- **Atalhos do ícone** (toque longo): Nova despesa, Colar do banco, Meu dia.
+- **Compartilhar → Agenda+**: texto compartilhado de outro app abre o "Colar do banco".
+- **Meio de pagamento** no lançamento (Pix, débito, crédito, dinheiro, boleto,
+  transferência, vale).
+
 ## [6.4.0] — Onda 1, bloco A: proteção dos dados
 
 ### Adicionado

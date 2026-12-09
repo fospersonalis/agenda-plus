@@ -41,19 +41,28 @@
   ],
   "shortcuts": [
     {
+      "name": "Nova despesa",
+      "short_name": "Despesa",
+      "url": "./?novo=despesa"
+    },
+    {
+      "name": "Colar do banco",
+      "short_name": "Colar banco",
+      "url": "./?banco="
+    },
+    {
       "name": "Meu dia",
       "short_name": "Dia",
       "url": "./#dia"
-    },
-    {
-      "name": "Financeiro",
-      "short_name": "Finanças",
-      "url": "./#financeiro"
-    },
-    {
-      "name": "Configurações",
-      "short_name": "Config.",
-      "url": "./#config"
     }
-  ]
+  ],
+  "share_target": {
+    "action": "./",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
 }

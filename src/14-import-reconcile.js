@@ -214,7 +214,7 @@ function reconcileScreen(accId, txns, fileName) {
           id: uid(), kind: rec ? "receita" : "despesa", desc: t.desc, amount: Math.abs(t.amount), due: t.date,
           cat: l.cat || (rec ? "Outros" : "Outros"), accountId: accId, account: accName(accId), tripId: "",
           paidAt: t.date, paidAmount: Math.abs(t.amount), interest: 0, discount: 0, myShare: 100, sharedWith: "",
-          seq: 1, total: 1, groupId: "", notes: "Importado de extrato", importedAt: now, createdAt: now
+          seq: 1, total: 1, groupId: "", notes: "Importado de extrato", importedAt: now, revisar: true, createdAt: now
         });
         nNovo++;
         if (mkrules && l.cat) {
