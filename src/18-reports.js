@@ -36,6 +36,19 @@ function catBreakdown(from, to, kind) {
   return arr.map(([c, v]) => '<div class="catrow"><div class="nm">' + esc(c) + '</div><div class="bb"><i style="width:' + ((v / tot) * 100).toFixed(1) + "%;background:" + col + '"></i></div>' +
     '<div class="vv">' + money(v) + '</div><div class="hint" style="width:38px;text-align:right">' + ((v / tot) * 100).toFixed(0) + "%</div></div>").join("");
 }
+function metodoBreakdown(from, to) {
+  const m = {};
+  S.data.finance.forEach(f => {
+    if (f.kind !== "despesa" || f.due < from || f.due > to) return;
+    const k = f.metodo || (isCard(accById(f.accountId)) ? "credito" : "");
+    m[k] = (m[k] || 0) + myPart(f);
+  });
+  const arr = Object.entries(m).sort((a, b) => b[1] - a[1]), tot = arr.reduce((a, x) => a + x[1], 0) || 1;
+  if (!arr.length) return empty("Sem dados no período.");
+  return arr.map(([k, v]) => '<div class="catrow"><div class="nm">' + esc(metodoNome(k)) + '</div><div class="bb"><i style="width:' + ((v / tot) * 100).toFixed(1) + '%;background:var(--trip)"></i></div>' +
+    '<div class="vv">' + money(v) + '</div><div class="hint" style="width:38px;text-align:right">' + ((v / tot) * 100).toFixed(0) + "%</div></div>").join("") +
+    '<div class="hint" style="margin-top:6px">Lançamentos sem meio informado contam como crédito quando estão num cartão.</div>';
+}
 function viewReports() {
   const months = monthsBack(S.rep.months);
   const from = months[0] + "-01", d = pd(S.anchor), to = iso(new Date(d.getFullYear(), d.getMonth() + 1, 0));
@@ -74,7 +87,7 @@ function viewReports() {
   h += '<div class="daywrap">';
   h += card("💸 Saídas por categoria", "", catBreakdown(from, to, "despesa"), "");
   h += card("💵 Entradas por categoria", "", catBreakdown(from, to, "receita"), "");
-  h += "</div>";
+  h += "</div><div style='height:12px'></div>" + card("💳 Saídas por meio de pagamento", "", metodoBreakdown(from, to), "");
   const trips = S.data.trips.slice().sort((a, b) => b.start.localeCompare(a.start));
   if (trips.length) {
     const maxT = Math.max(1, ...trips.map(t => tripTotals(t.id).prev));

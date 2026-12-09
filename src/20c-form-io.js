@@ -28,7 +28,8 @@ function bindForm() {
         p2.disabled = false;
       } else if (t === "diautil") {
         lab.textContent = "Posição";
-        p2.innerHTML = '<option value="primeiro">Primeiro do mês</option><option value="ultimo"' + ((salvo && salvo.pos === "ultimo") ? " selected" : "") + ">Último do mês</option>";
+        p2.innerHTML = '<option value="primeiro">1º dia útil</option>' + Array.from({ length: 9 }, (x, i) => i + 2).map(n => '<option value="' + n + '"' + ((salvo && +salvo.pos === n) ? " selected" : "") + ">" + n + "º dia útil</option>").join("") +
+          '<option value="ultimo"' + ((salvo && salvo.pos === "ultimo") ? " selected" : "") + ">Último dia útil</option>";
         p2.disabled = false;
       } else if (t === "semana") {
         lab.textContent = "Qual";
@@ -307,10 +308,11 @@ async function saveForm(fd, type, id) {
       mode: g("mode") || "fixa", freq: g("freq") || "mensal", every: Math.max(1, +g("every") || 1),
       regra: (() => {
         const t = g("rtipo") || "dia", p2 = g("rp2");
-        if (t === "ultimo") return { tipo: "ultimo" };
+        const aj = g("rajuste") || "";
+        if (t === "ultimo") return { tipo: "ultimo", ajuste: aj };
         if (t === "diautil") return { tipo: "diautil", pos: p2 || "primeiro" };
-        if (t === "semana") { const [n, wd] = String(p2 || "1:1").split(":"); return { tipo: "semana", n: +n, wd: +wd }; }
-        return { tipo: "dia", dia: Math.min(31, Math.max(1, +p2 || 5)) };
+        if (t === "semana") { const [n, wd] = String(p2 || "1:1").split(":"); return { tipo: "semana", n: +n, wd: +wd, ajuste: aj }; }
+        return { tipo: "dia", dia: Math.min(31, Math.max(1, +p2 || 5)), ajuste: aj };
       })(),
       day: Math.min(31, Math.max(1, +g("rp2") || 5)), cat: g("cat"),
       accountId: g("accountId"), tripId: "", startMonth: g("startMonth") || monthKey(TODAY()), endMonth: g("endMonth"),

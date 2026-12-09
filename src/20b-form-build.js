@@ -101,6 +101,8 @@ function openForm(type, id, presets) {
       fld("Quando", '<select name="rtipo" id="rtipo">' + [["dia", "Dia fixo do mês"], ["ultimo", "Último dia do mês"], ["diautil", "Dia útil"], ["semana", "Dia da semana"]].map(t => '<option value="' + t[0] + '"' + (rg.tipo === t[0] ? " selected" : "") + ">" + t[1] + "</option>").join("") + "</select>") +
       fld('<span id="rl2">Dia</span>', '<select name="rp2" id="rp2"></select>') +
       fld("A cada (meses)", '<input type="number" name="every" min="1" max="12" value="' + (o.every || 1) + '">') + "</div>";
+    body += fld("Se cair em fim de semana ou feriado nacional", '<select name="rajuste">' + [["", "Manter a data"], ["antes", "Antecipar para o dia útil anterior"], ["depois", "Adiar para o próximo dia útil"]]
+      .map(x => '<option value="' + x[0] + '"' + ((rg.ajuste || "") === x[0] ? " selected" : "") + ">" + x[1] + "</option>").join("") + "</select>");
     body += '<div class="g2">' + fld("Categoria", '<select name="cat" id="catsel">' + catOptions(o.cat, kind) + "</select>") +
       fld("Conta / cartão", accountOptions(o.accountId)) + "</div>";
     body += '<div class="g2">' + fld("Começa em (mês)", '<input type="month" name="startMonth" value="' + (o.startMonth || monthKey(TODAY())) + '">') +

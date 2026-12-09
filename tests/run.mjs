@@ -905,6 +905,26 @@ teste("painel: livre para gastar hoje", async (p) => {
   ok(r.coerente, "livre hoje = valor por dia − gasto de hoje");
 });
 
+
+teste("recorrência: feriados nacionais, n-ésimo dia útil e ajuste de fim de semana", async (p) => {
+  const r = await p.evaluate(() => ({
+    pascoaSexta: feriado("2027-03-26"), carnaval: feriado("2027-02-09"), corpus: feriado("2027-05-27"),
+    quintoUtil: dataPorRegra("2027-02", { tipo: "diautil", pos: 5 }),
+    primeiroUtilNov: dataPorRegra("2026-11", { tipo: "diautil", pos: "primeiro" }),
+    adia: dataPorRegra("2026-11", { tipo: "dia", dia: 15, ajuste: "depois" }),
+    antecipa: dataPorRegra("2026-11", { tipo: "dia", dia: 15, ajuste: "antes" }),
+    mantem: dataPorRegra("2026-11", { tipo: "dia", dia: 15 }),
+  }));
+  igual(r.pascoaSexta, "Sexta-feira Santa", "Sexta-feira Santa 2027");
+  igual(r.carnaval, "Carnaval", "Carnaval 2027");
+  igual(r.corpus, "Corpus Christi", "Corpus Christi 2027");
+  igual(r.quintoUtil, "2027-02-05", "5º dia útil de fev/2027");
+  igual(r.primeiroUtilNov, "2026-11-03", "1º dia útil de nov/2026 pula Finados");
+  igual(r.adia, "2026-11-16", "dia 15 num domingo é adiado");
+  igual(r.antecipa, "2026-11-13", "dia 15 num domingo é antecipado");
+  igual(r.mantem, "2026-11-15", "sem ajuste mantém a data");
+});
+
 /* ============================ RUNNER ============================ */
 const { srv, url } = await servidor();
 /* Em máquinas onde o Chromium do Playwright já está instalado, basta launch().

@@ -31,10 +31,12 @@ function viewMonth() {
     ev.forEach(e => items.push(pillEv(e)));
     fn.forEach(f => items.push(pillFn(f)));
     tk.forEach(t => items.push(pillTk(t)));
+    const fer = feriado(s);
+    if (fer) items.unshift('<div class="pill p-fer" title="Feriado nacional">' + esc(fer) + "</div>");
     const shown = items.slice(0, 4).join("");
     const more = items.length > 4 ? '<div class="more">+' + (items.length - 4) + " mais</div>" : "";
     const resumo = [ev.length ? ev.length + " compromisso(s)" : "", tk.length ? tk.length + " tarefa(s)" : "", fn.length ? fn.length + " lançamento(s)" : ""].filter(Boolean).join(", ");
-    h += '<div class="mcell ' + (out ? "out " : "") + (we ? "weekend " : "") + (s === TODAY() ? "today" : "") + '" data-day="' + s + '"' +
+    h += '<div class="mcell ' + (out ? "out " : "") + (we || fer ? "weekend " : "") + (s === TODAY() ? "today" : "") + '" data-day="' + s + '"' +
       ' tabindex="0" role="button" aria-label="' + fmtLong(s) + (resumo ? " — " + resumo : " — sem itens") + '">' +
       '<div class="top"><span class="dnum">' + d.getDate() + "</span>" + badge + '</div><div class="pills">' + shown + more + "</div></div>";
   }

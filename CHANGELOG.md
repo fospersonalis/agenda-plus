@@ -2,6 +2,21 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [6.7.0] — Onda 1, bloco D: recorrências e meio de pagamento
+
+### Adicionado
+- **Feriados bancários nacionais** (fixos + Carnaval, Sexta-feira Santa e
+  Corpus Christi pela Páscoa) entram no cálculo de dia útil e aparecem no
+  calendário do mês.
+- **N-ésimo dia útil** nas recorrências (1º ao 10º, ou último) — ex.: salário
+  no 5º dia útil.
+- **"Se cair em fim de semana ou feriado"**: manter, antecipar ou adiar
+  (dia fixo, último dia e dia da semana).
+- **Relatório "Saídas por meio de pagamento"** (Pix, débito, crédito…).
+
+### Já existia
+- Orçamento pelo histórico: Finanças → Orçamento → "Preencher pela média de 3 meses".
+
 ## [6.6.0] — Onda 1, bloco C: painel do dia e agenda do celular
 
 ### Adicionado

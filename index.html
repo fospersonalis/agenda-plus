@@ -521,6 +521,7 @@ main{overflow:auto;padding:14px;position:relative}
 .ritmo i.neg{background:var(--out)}
 .ritmo b{position:absolute;top:-4px;width:2px;height:18px;background:var(--txt);border-radius:2px;transform:translateX(-1px)}
 .insights{margin-top:10px;display:flex;flex-direction:column;gap:5px;font-size:13px}
+.pill.p-fer{background:transparent;color:var(--out);font-weight:700;border:1px dashed currentColor}
 </style>
 </head>
 <body>
@@ -800,29 +801,57 @@ const PRIO = { 3: { l: "Alta", c: "var(--out)" }, 2: { l: "Média", c: "var(--wa
 /* ---- regras de recorrência de data ----
    {tipo:"dia", dia:5} · {tipo:"ultimo"} · {tipo:"diautil", pos:"primeiro"|"ultimo"}
    {tipo:"semana", n:1..5 ou -1 (última), wd:0..6}                                */
-const ehDiaUtil = s => { const d = pd(s).getDay(); return d >= 1 && d <= 5; };
-function proximoDiaUtil(s, tras) { let d = s, i = 0; while (!ehDiaUtil(d) && i++ < 7) d = addDays(d, tras ? -1 : 1); return d; }
+/* Feriados bancários nacionais: fixos + móveis pela Páscoa (Carnaval seg/ter,
+   Sexta-feira Santa, Corpus Christi). Feriados estaduais/municipais não entram. */
+function pascoa(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  return new Date(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1);
+}
+const FERIADOS_CACHE = {};
+function feriadosAno(y) {
+  if (FERIADOS_CACHE[y]) return FERIADOS_CACHE[y];
+  const p = pascoa(y), rel = n => { const d = new Date(p); d.setDate(d.getDate() + n); return iso(d); };
+  const fixos = [["01-01", "Confraternização Universal"], ["04-21", "Tiradentes"], ["05-01", "Dia do Trabalho"], ["09-07", "Independência"],
+    ["10-12", "Nossa Senhora Aparecida"], ["11-02", "Finados"], ["11-15", "Proclamação da República"], ["11-20", "Consciência Negra"], ["12-25", "Natal"]];
+  const out = {};
+  fixos.forEach(f => { out[y + "-" + f[0]] = f[1]; });
+  out[rel(-48)] = "Carnaval"; out[rel(-47)] = "Carnaval"; out[rel(-2)] = "Sexta-feira Santa"; out[rel(60)] = "Corpus Christi";
+  return (FERIADOS_CACHE[y] = out);
+}
+const feriado = s => feriadosAno(+String(s).slice(0, 4))[s] || "";
+const ehDiaUtil = s => { const d = pd(s).getDay(); return d >= 1 && d <= 5 && !feriado(s); };
+function proximoDiaUtil(s, tras) { let d = s, i = 0; while (!ehDiaUtil(d) && i++ < 10) d = addDays(d, tras ? -1 : 1); return d; }
+function nesimoDiaUtil(y, m, n) { let d = proximoDiaUtil(iso(new Date(y, m, 1))); for (let k = 1; k < n; k++) d = proximoDiaUtil(addDays(d, 1)); return d; }
+/* "se cair em fim de semana ou feriado": antes = antecipa, depois = adia */
+const ajustaUtil = (s, aj) => aj === "antes" ? proximoDiaUtil(s, true) : aj === "depois" ? proximoDiaUtil(s) : s;
 function dataPorRegra(mes, regra) {
   const y = +mes.slice(0, 4), m = +mes.slice(5, 7) - 1;
   const ultimo = new Date(y, m + 1, 0).getDate();
   const r = regra || { tipo: "dia", dia: 1 };
-  if (r.tipo === "ultimo") return iso(new Date(y, m, ultimo));
-  if (r.tipo === "diautil") return proximoDiaUtil(r.pos === "ultimo" ? iso(new Date(y, m, ultimo)) : iso(new Date(y, m, 1)), r.pos === "ultimo");
-  if (r.tipo === "semana") {
-    const wd = +r.wd || 0;
-    if (+r.n === -1) { let d = new Date(y, m, ultimo); while (d.getDay() !== wd) d.setDate(d.getDate() - 1); return iso(d); }
-    let d = new Date(y, m, 1);
-    while (d.getDay() !== wd) d.setDate(d.getDate() + 1);
-    d.setDate(d.getDate() + (Math.max(1, +r.n || 1) - 1) * 7);
-    return iso(d.getMonth() === m ? d : new Date(y, m, ultimo));
+  if (r.tipo === "diautil") {
+    if (r.pos === "ultimo") return proximoDiaUtil(iso(new Date(y, m, ultimo)), true);
+    const n = r.pos === "primeiro" || !r.pos ? 1 : Math.max(1, Math.min(22, +r.pos || 1));
+    return nesimoDiaUtil(y, m, n);
   }
-  return iso(new Date(y, m, Math.min(Math.max(1, +r.dia || 1), ultimo)));
+  let out;
+  if (r.tipo === "ultimo") out = iso(new Date(y, m, ultimo));
+  else if (r.tipo === "semana") {
+    const wd = +r.wd || 0;
+    if (+r.n === -1) { const d = new Date(y, m, ultimo); while (d.getDay() !== wd) d.setDate(d.getDate() - 1); out = iso(d); }
+    else {
+      const d = new Date(y, m, 1);
+      while (d.getDay() !== wd) d.setDate(d.getDate() + 1);
+      d.setDate(d.getDate() + (Math.max(1, +r.n || 1) - 1) * 7);
+      out = iso(d.getMonth() === m ? d : new Date(y, m, ultimo));
+    }
+  } else out = iso(new Date(y, m, Math.min(Math.max(1, +r.dia || 1), ultimo)));
+  return ajustaUtil(out, r.ajuste);
 }
-const regraTexto = r => !r ? "" :
-  r.tipo === "ultimo" ? "último dia do mês" :
-  r.tipo === "diautil" ? (r.pos === "ultimo" ? "último dia útil" : "primeiro dia útil") :
+const regraTexto = r => !r ? "" : (r.tipo === "ultimo" ? "último dia do mês" :
+  r.tipo === "diautil" ? (r.pos === "ultimo" ? "último dia útil" : (!r.pos || r.pos === "primeiro" || +r.pos === 1) ? "primeiro dia útil" : (+r.pos) + "º dia útil") :
   r.tipo === "semana" ? ((+r.n === -1 ? "última " : ["1ª", "2ª", "3ª", "4ª", "5ª"][(+r.n || 1) - 1] + " ") + WD3[+r.wd || 0].toLowerCase()) :
-  "dia " + (r.dia || 1);
+  "dia " + (r.dia || 1)) + (r.ajuste === "antes" ? " (antecipa se não for dia útil)" : r.ajuste === "depois" ? " (adia se não for dia útil)" : "");
 
 /* Agenda+ — Ícones próprios (SVG de traço único) no lugar dos emojis
    Parte do build: src/*.js é concatenado em index.html por build.mjs.
@@ -1453,10 +1482,12 @@ function viewMonth() {
     ev.forEach(e => items.push(pillEv(e)));
     fn.forEach(f => items.push(pillFn(f)));
     tk.forEach(t => items.push(pillTk(t)));
+    const fer = feriado(s);
+    if (fer) items.unshift('<div class="pill p-fer" title="Feriado nacional">' + esc(fer) + "</div>");
     const shown = items.slice(0, 4).join("");
     const more = items.length > 4 ? '<div class="more">+' + (items.length - 4) + " mais</div>" : "";
     const resumo = [ev.length ? ev.length + " compromisso(s)" : "", tk.length ? tk.length + " tarefa(s)" : "", fn.length ? fn.length + " lançamento(s)" : ""].filter(Boolean).join(", ");
-    h += '<div class="mcell ' + (out ? "out " : "") + (we ? "weekend " : "") + (s === TODAY() ? "today" : "") + '" data-day="' + s + '"' +
+    h += '<div class="mcell ' + (out ? "out " : "") + (we || fer ? "weekend " : "") + (s === TODAY() ? "today" : "") + '" data-day="' + s + '"' +
       ' tabindex="0" role="button" aria-label="' + fmtLong(s) + (resumo ? " — " + resumo : " — sem itens") + '">' +
       '<div class="top"><span class="dnum">' + d.getDate() + "</span>" + badge + '</div><div class="pills">' + shown + more + "</div></div>";
   }
@@ -4702,6 +4733,19 @@ function catBreakdown(from, to, kind) {
   return arr.map(([c, v]) => '<div class="catrow"><div class="nm">' + esc(c) + '</div><div class="bb"><i style="width:' + ((v / tot) * 100).toFixed(1) + "%;background:" + col + '"></i></div>' +
     '<div class="vv">' + money(v) + '</div><div class="hint" style="width:38px;text-align:right">' + ((v / tot) * 100).toFixed(0) + "%</div></div>").join("");
 }
+function metodoBreakdown(from, to) {
+  const m = {};
+  S.data.finance.forEach(f => {
+    if (f.kind !== "despesa" || f.due < from || f.due > to) return;
+    const k = f.metodo || (isCard(accById(f.accountId)) ? "credito" : "");
+    m[k] = (m[k] || 0) + myPart(f);
+  });
+  const arr = Object.entries(m).sort((a, b) => b[1] - a[1]), tot = arr.reduce((a, x) => a + x[1], 0) || 1;
+  if (!arr.length) return empty("Sem dados no período.");
+  return arr.map(([k, v]) => '<div class="catrow"><div class="nm">' + esc(metodoNome(k)) + '</div><div class="bb"><i style="width:' + ((v / tot) * 100).toFixed(1) + '%;background:var(--trip)"></i></div>' +
+    '<div class="vv">' + money(v) + '</div><div class="hint" style="width:38px;text-align:right">' + ((v / tot) * 100).toFixed(0) + "%</div></div>").join("") +
+    '<div class="hint" style="margin-top:6px">Lançamentos sem meio informado contam como crédito quando estão num cartão.</div>';
+}
 function viewReports() {
   const months = monthsBack(S.rep.months);
   const from = months[0] + "-01", d = pd(S.anchor), to = iso(new Date(d.getFullYear(), d.getMonth() + 1, 0));
@@ -4740,7 +4784,7 @@ function viewReports() {
   h += '<div class="daywrap">';
   h += card("💸 Saídas por categoria", "", catBreakdown(from, to, "despesa"), "");
   h += card("💵 Entradas por categoria", "", catBreakdown(from, to, "receita"), "");
-  h += "</div>";
+  h += "</div><div style='height:12px'></div>" + card("💳 Saídas por meio de pagamento", "", metodoBreakdown(from, to), "");
   const trips = S.data.trips.slice().sort((a, b) => b.start.localeCompare(a.start));
   if (trips.length) {
     const maxT = Math.max(1, ...trips.map(t => tripTotals(t.id).prev));
@@ -5011,6 +5055,8 @@ function openForm(type, id, presets) {
       fld("Quando", '<select name="rtipo" id="rtipo">' + [["dia", "Dia fixo do mês"], ["ultimo", "Último dia do mês"], ["diautil", "Dia útil"], ["semana", "Dia da semana"]].map(t => '<option value="' + t[0] + '"' + (rg.tipo === t[0] ? " selected" : "") + ">" + t[1] + "</option>").join("") + "</select>") +
       fld('<span id="rl2">Dia</span>', '<select name="rp2" id="rp2"></select>') +
       fld("A cada (meses)", '<input type="number" name="every" min="1" max="12" value="' + (o.every || 1) + '">') + "</div>";
+    body += fld("Se cair em fim de semana ou feriado nacional", '<select name="rajuste">' + [["", "Manter a data"], ["antes", "Antecipar para o dia útil anterior"], ["depois", "Adiar para o próximo dia útil"]]
+      .map(x => '<option value="' + x[0] + '"' + ((rg.ajuste || "") === x[0] ? " selected" : "") + ">" + x[1] + "</option>").join("") + "</select>");
     body += '<div class="g2">' + fld("Categoria", '<select name="cat" id="catsel">' + catOptions(o.cat, kind) + "</select>") +
       fld("Conta / cartão", accountOptions(o.accountId)) + "</div>";
     body += '<div class="g2">' + fld("Começa em (mês)", '<input type="month" name="startMonth" value="' + (o.startMonth || monthKey(TODAY())) + '">') +
@@ -5133,7 +5179,8 @@ function bindForm() {
         p2.disabled = false;
       } else if (t === "diautil") {
         lab.textContent = "Posição";
-        p2.innerHTML = '<option value="primeiro">Primeiro do mês</option><option value="ultimo"' + ((salvo && salvo.pos === "ultimo") ? " selected" : "") + ">Último do mês</option>";
+        p2.innerHTML = '<option value="primeiro">1º dia útil</option>' + Array.from({ length: 9 }, (x, i) => i + 2).map(n => '<option value="' + n + '"' + ((salvo && +salvo.pos === n) ? " selected" : "") + ">" + n + "º dia útil</option>").join("") +
+          '<option value="ultimo"' + ((salvo && salvo.pos === "ultimo") ? " selected" : "") + ">Último dia útil</option>";
         p2.disabled = false;
       } else if (t === "semana") {
         lab.textContent = "Qual";
@@ -5412,10 +5459,11 @@ async function saveForm(fd, type, id) {
       mode: g("mode") || "fixa", freq: g("freq") || "mensal", every: Math.max(1, +g("every") || 1),
       regra: (() => {
         const t = g("rtipo") || "dia", p2 = g("rp2");
-        if (t === "ultimo") return { tipo: "ultimo" };
+        const aj = g("rajuste") || "";
+        if (t === "ultimo") return { tipo: "ultimo", ajuste: aj };
         if (t === "diautil") return { tipo: "diautil", pos: p2 || "primeiro" };
-        if (t === "semana") { const [n, wd] = String(p2 || "1:1").split(":"); return { tipo: "semana", n: +n, wd: +wd }; }
-        return { tipo: "dia", dia: Math.min(31, Math.max(1, +p2 || 5)) };
+        if (t === "semana") { const [n, wd] = String(p2 || "1:1").split(":"); return { tipo: "semana", n: +n, wd: +wd, ajuste: aj }; }
+        return { tipo: "dia", dia: Math.min(31, Math.max(1, +p2 || 5)), ajuste: aj };
       })(),
       day: Math.min(31, Math.max(1, +g("rp2") || 5)), cat: g("cat"),
       accountId: g("accountId"), tripId: "", startMonth: g("startMonth") || monthKey(TODAY()), endMonth: g("endMonth"),

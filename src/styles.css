@@ -507,3 +507,4 @@ main{overflow:auto;padding:14px;position:relative}
 .ritmo i.neg{background:var(--out)}
 .ritmo b{position:absolute;top:-4px;width:2px;height:18px;background:var(--txt);border-radius:2px;transform:translateX(-1px)}
 .insights{margin-top:10px;display:flex;flex-direction:column;gap:5px;font-size:13px}
+.pill.p-fer{background:transparent;color:var(--out);font-weight:700;border:1px dashed currentColor}
