@@ -62,7 +62,7 @@ teste("regras de data: dia fixo, último dia, dia útil e dia da semana", () => 
   igual(U.dataPorRegra("2028-02", { tipo: "ultimo" }), "2028-02-29", "último dia em ano bissexto");
   igual(U.dataPorRegra("2026-09", { tipo: "semana", n: -1, wd: 5 }), "2026-09-25", "última sexta de setembro/2026");
   igual(U.dataPorRegra("2026-09", { tipo: "semana", n: 2, wd: 2 }), "2026-09-08", "2ª terça de setembro/2026");
-  igual(U.dataPorRegra("2026-11", { tipo: "diautil", pos: "primeiro" }), "2026-11-02", "1º de novembro é domingo, vai para segunda");
+  igual(U.dataPorRegra("2026-11", { tipo: "diautil", pos: "primeiro" }), "2026-11-03", "1º de novembro é domingo e dia 2 é Finados, vai para terça");
   igual(U.dataPorRegra("2026-05", { tipo: "diautil", pos: "ultimo" }), "2026-05-29", "31/05/2026 é domingo, volta para sexta");
   igual(U.regraTexto({ tipo: "semana", n: -1, wd: 5 }), "última sexta", "texto legível");
 });
