@@ -236,6 +236,7 @@ function viewConfig() {
       '<button class="btn sm ghost" id="cfgexp">⤓ Exportar backup</button>' +
       '<button class="btn sm ghost" id="cfgimp">⤒ Importar backup</button>' +
       '<button class="btn sm ghost" id="cfgsync">🔄 Sincronizar por pasta</button>' +
+      '<button class="btn sm ghost" id="cfgvenc">📅 Vencimentos para a agenda do celular</button>' +
       '<button class="btn sm ghost" id="cfgtrash">🗑️ Lixeira (' + trashCount() + ")</button>" +
       '<button class="btn sm ghost" id="cfgaudit">📜 Histórico</button>' +
       '<button class="btn sm ghost" id="cfgmenu">⋯ Menu completo de dados</button></div>', "");

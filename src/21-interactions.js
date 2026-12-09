@@ -241,7 +241,7 @@ function bindMain() {
     document.documentElement.dataset.theme = cur;
     try { localStorage.setItem("ap-theme", cur); } catch (e) { }
   });
-  liga("cfgpin", configPin); liga("cfgcofre", configCofre); liga("cfgsync", configSync);
+  liga("cfgpin", configPin); liga("cfgvenc", exportVencimentosICS); liga("cfgcofre", configCofre); liga("cfgsync", configSync);
   liga("cfgexp", exportarBackup); liga("cfgimp", importarBackup);
   liga("cfgtrash", trashManager); liga("cfgaudit", auditView);
   liga("cfgmenu", openMenu); liga("cfgnotif", askNotifications);

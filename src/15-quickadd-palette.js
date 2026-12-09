@@ -124,6 +124,7 @@ function comandos() {
     { g: "Ir para", t: "Financeiro — Recorrentes", k: "recorrentes fixas", f: ir("financeiro", "recorrentes") },
     { g: "Ir para", t: "Financeiro — Metas", k: "metas reserva", f: ir("financeiro", "metas") },
     { g: "Ir para", t: "Contas e cartões", k: "contas cartoes saldo", f: ir("financeiro", "contas") },
+    { g: "Ações", t: "Enviar vencimentos para a agenda do celular (.ics)", k: "agenda google calendar samsung ics vencimentos alarme", f: exportVencimentosICS },
     { g: "Criar", t: "Colar notificação ou SMS do banco", k: "banco notificacao sms pix compra aprovada colar", f: () => colarDoBanco("") },
     { g: "Ir para", t: "Investimentos", k: "investimentos carteira acoes fii cripto bolsa", f: ir("financeiro", "invest") },
     { g: "Ações", t: "Patrimônio líquido", k: "patrimonio total riqueza", f: patrimonioModal },

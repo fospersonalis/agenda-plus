@@ -898,6 +898,13 @@ teste("captura do banco: notificações, link e fila de revisão", async (p) => 
   ok(r.fila, "lançamento com revisar:true entra na fila");
 });
 
+
+teste("painel: livre para gastar hoje", async (p) => {
+  const r = await p.evaluate(() => { const L = livreParaGastar(); return { modo: L.modo, ok: isFinite(L.porDia) && L.restam >= 1, coerente: Math.abs(L.livreHoje - (L.porDia - L.gastoHoje)) < 0.01 || L.modo === "caixa" }; });
+  ok(r.ok, "calcula valor por dia e dias restantes (modo " + r.modo + ")");
+  ok(r.coerente, "livre hoje = valor por dia − gasto de hoje");
+});
+
 /* ============================ RUNNER ============================ */
 const { srv, url } = await servidor();
 /* Em máquinas onde o Chromium do Playwright já está instalado, basta launch().

@@ -2,6 +2,20 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [6.6.0] — Onda 1, bloco C: painel do dia e agenda do celular
+
+### Adicionado
+- **Card "Livre para gastar hoje"** no Meu dia: com orçamento, (orçado nas
+  categorias variáveis − já gasto) ÷ dias que faltam, menos o gasto de hoje;
+  barra de ritmo (% do orçamento usado × % do mês) e aviso acima/abaixo do ritmo.
+  Sem orçamento, usa a sobra prevista do caixa no fim do mês.
+- **Frases sobre o gasto**: até duas categorias que estão bem acima do ritmo dos
+  últimos 3 meses aparecem no card.
+- **Vencimentos para a agenda do celular** (Configurações → Dados, ou na busca):
+  gera um .ics com todas as contas a pagar/receber e faturas dos próximos 12
+  meses, cada uma com alarme na véspera e no dia, e envia pelo Compartilhar para
+  o app de agenda (Samsung Calendar/Google Agenda).
+
 ## [6.5.0] — Onda 1, bloco B: entrada rápida
 
 ### Adicionado
