@@ -7,11 +7,11 @@
 "use strict";
 
 /* ------------------------------ 1. Banco ------------------------------ */
-const DB_NAME = "agendaplus", DB_VER = 5;
-const STORES = ["events", "tasks", "finance", "trips", "accounts", "invoices", "cats", "budgets", "recur", "goals", "rules", "closes", "files", "imports", "undo", "audit", "meta"];
+const DB_NAME = "agendaplus", DB_VER = 6;
+const STORES = ["events", "tasks", "finance", "trips", "accounts", "invoices", "cats", "budgets", "recur", "goals", "rules", "closes", "files", "imports", "undo", "audit", "meta", "assets", "invops"];
 /* Stores em que excluir é reversível: o registro ganha deletedAt e vai para a
    lixeira em vez de sumir. Os demais são técnicos e apagam de vez. */
-const SOFT = ["events", "tasks", "finance", "trips", "accounts", "cats", "recur", "goals", "budgets", "rules", "files"];
+const SOFT = ["events", "tasks", "finance", "trips", "accounts", "cats", "recur", "goals", "budgets", "rules", "files", "assets", "invops"];
 let _db = null;
 
 function openDB() {
@@ -24,7 +24,7 @@ function openDB() {
           const st = db.createObjectStore(name, { keyPath: "id" });
           if (name === "finance") { st.createIndex("due", "due"); st.createIndex("tripId", "tripId"); }
           else if (name === "trips") { st.createIndex("start", "start"); }
-          else if (["accounts", "invoices", "cats", "budgets", "recur", "goals", "rules", "closes", "files", "imports", "undo", "audit", "meta"].includes(name)) { /* chave simples */ }
+          else if (["accounts", "invoices", "cats", "budgets", "recur", "goals", "rules", "closes", "files", "imports", "undo", "audit", "meta", "assets", "invops"].includes(name)) { /* chave simples */ }
           else { st.createIndex("date", "date"); st.createIndex("tripId", "tripId"); }
         }
       });

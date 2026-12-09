@@ -42,6 +42,7 @@ function bindSwipe(m) {
 function bindMain() {
   const m = $("#main");
   bindTecladoGrade(m);
+  bindInvest(m);
   m.querySelectorAll("[data-open]").forEach(el => el.onclick = (e) => {
     e.stopPropagation();
     const [store, id] = el.dataset.open.split(":");

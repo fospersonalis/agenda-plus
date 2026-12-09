@@ -126,7 +126,7 @@ function viewAccounts() {
   const tudoOculto = !!(S.hide && S.hide.all);
 
   let h = '<div class="stats">' +
-    stat("Saldo em caixa hoje", vOcult(money(total), "all"), total >= 0 ? "pos" : "neg", "◎") +
+    stat("Saldo em caixa hoje", vOcult(money(total), "all"), total >= 0 ? "pos" : "neg", "◎") + statPatrimonio() +
     stat("Projeção em 30 dias", vOcult(money(proj[proj.length - 1].bal), "all"), proj[proj.length - 1].bal >= 0 ? "pos" : "neg", "→") +
     stat("Faturas em aberto", vOcult(money(totalFat), "all"), totalFat ? "neg" : "", "💳") +
     stat("Limite disponível", vOcult(money(Math.max(0, limite - usado)), "all"), limite ? "bra" : "", "≡") + "</div>";
@@ -140,10 +140,15 @@ function viewAccounts() {
     '<button class="btn sm ghost" id="transfnew">⇄ Transferir</button>' +
     '<button class="btn sm ghost" data-newtype="acc">+ Conta</button><button class="btn sm" data-newcard="1">+ Cartão</button></div></div>';
 
-  const ca = cashAccounts();
-  h += '<div class="glabel"><span>🏦 Contas · ' + ca.length + "</span><span>" + vOcult(money(total), "all") + "</span></div>";
-  h += ca.length ? '<div class="accgrid">' + ca.map(a => cardConta(a, bal[a.id] || 0)).join("") + "</div>"
-    : card("", "", empty("Cadastre sua primeira conta para o app calcular o saldo."), "");
+  const ca = cashAccounts(), noCx = ca.filter(naCaixa), foraCx = ca.filter(a => !naCaixa(a));
+  const totFora = foraCx.reduce((s, a) => s + (toBRL(bal[a.id] || 0, a) || 0), 0);
+  h += '<div class="glabel"><span>🏦 Contas no caixa · ' + noCx.length + "</span><span>" + vOcult(money(total), "all") + "</span></div>";
+  h += noCx.length ? '<div class="accgrid">' + noCx.map(a => cardConta(a, bal[a.id] || 0)).join("") + "</div>"
+    : card("", "", empty(ca.length ? "Nenhuma conta conta como caixa. Ajuste em \"Entra no saldo em caixa?\" no cadastro da conta." : "Cadastre sua primeira conta para o app calcular o saldo."), "");
+  if (foraCx.length) {
+    h += '<div class="glabel" style="margin-top:14px"><span>🎒 Fora do caixa · reservas, espécie e moedas · ' + foraCx.length + "</span><span>" + vOcult(money(totFora), "all") + "</span></div>";
+    h += '<div class="accgrid">' + foraCx.map(a => cardConta(a, bal[a.id] || 0)).join("") + "</div>";
+  }
 
   const cs = cards();
   h += '<div class="glabel" style="margin-top:14px"><span>💳 Cartões de crédito · ' + cs.length + "</span><span>" + vOcult(money(usado), "all") + " em uso</span></div>";

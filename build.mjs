@@ -39,7 +39,8 @@ if (!tpl.includes("/* @CSS */") || !tpl.includes("/* @JS */")) {
   process.exit(1);
 }
 
-const html = tpl.replace("/* @CSS */", css).replace("/* @JS */", js);
+/* função como substituto: o código pode conter "$'" e "$&", que replace() com texto interpretaria */
+const html = tpl.replace("/* @CSS */", () => css).replace("/* @JS */", () => js);
 
 /* --js: escreve também dist/app.js — é esse arquivo, com todos os módulos já
    concatenados, que o lint analisa (assim ele enxerga colisões entre módulos). */

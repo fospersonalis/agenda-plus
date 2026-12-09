@@ -124,6 +124,11 @@ function comandos() {
     { g: "Ir para", t: "Financeiro — Recorrentes", k: "recorrentes fixas", f: ir("financeiro", "recorrentes") },
     { g: "Ir para", t: "Financeiro — Metas", k: "metas reserva", f: ir("financeiro", "metas") },
     { g: "Ir para", t: "Contas e cartões", k: "contas cartoes saldo", f: ir("financeiro", "contas") },
+    { g: "Ir para", t: "Investimentos", k: "investimentos carteira acoes fii cripto bolsa", f: ir("financeiro", "invest") },
+    { g: "Ações", t: "Patrimônio líquido", k: "patrimonio total riqueza", f: patrimonioModal },
+    { g: "Criar", t: "Nova operação de investimento", k: "compra venda acao provento dividendo investimento", f: () => opForm(null, {}) },
+    { g: "Ações", t: "Atualizar cotações dos investimentos", k: "cotacao cotacoes acoes cripto", f: async () => { await atualizarCotacoes(false); render(); } },
+    { g: "Ações", t: "Fontes de cotação (chaves)", k: "brapi finnhub token chave cotacao", f: fontesCotacao },
     { g: "Ir para", t: "Viagens", k: "viagens trip", f: ir("viagens") },
     { g: "Ir para", t: "Relatórios", k: "relatorios graficos", f: ir("relatorios") },
     { g: "Criar", t: "Novo compromisso", k: "compromisso evento", f: () => openForm("event", null, { date: S.sel }) },
@@ -165,6 +170,7 @@ function palResults(q) {
   const achados = [];
   if (nq.length >= 2) {
     const hit = s => norm(s).includes(nq);
+    achaAtivos(q).slice(0, 4).forEach(a => { const p = posicao(a); achados.push({ g: "Ativo", t: "📈 " + a.ticker + (a.name ? " — " + a.name : ""), sub: fmtQtd(p.qtd) + " · " + (p.valor != null ? moneyC(p.valor, a.currency || "BRL") : "sem cotação"), f: () => assetDetail(a.id) }); });
     S.data.finance.filter(f => hit(f.desc)).slice(0, 4).forEach(f => achados.push({ g: "Abrir", t: "💰 " + f.desc, sub: fmtBR(f.due) + " · " + money(f.amount), f: () => openForm("fin", f.id) }));
     S.data.events.filter(e => hit(e.title)).slice(0, 3).forEach(e => achados.push({ g: "Abrir", t: "📅 " + e.title, sub: fmtBR(e.date), f: () => openForm("event", e.id) }));
     S.data.tasks.filter(t => hit(t.title)).slice(0, 3).forEach(t => achados.push({ g: "Abrir", t: "✅ " + t.title, sub: t.date ? fmtBR(t.date) : "", f: () => openForm("task", t.id) }));
@@ -179,10 +185,12 @@ function openPalette(inicial) {
   let itens = [], idx = 0;
   const desenha = () => {
     const q = inp.value.trim();
-    const quick = q.length >= 3 ? parseQuick(q) : null;
+    const invq = q.startsWith("$") && q.length >= 2 ? parseInvQuick(q) : null;
+    const quick = !invq && q.length >= 3 ? parseQuick(q) : null;
     const { cmds, achados } = palResults(q);
     itens = [];
     if (quick && q.length >= 3) itens.push({ g: "Criar agora", t: quickResumo(quick), sub: "Enter cria direto · Tab abre o formulário", f: () => { closeModal(); criarQuick(quick); }, alt: () => { closeModal(); openForm(quick.type, null, quick); } });
+    if (invq) itens.push({ g: "Investir", t: invQuickResumo(invq), sub: "Enter abre a operação preenchida", f: () => opForm(null, Object.assign({ date: TODAY() }, invq)) });
     itens = itens.concat(achados, cmds);
     if (idx >= itens.length) idx = Math.max(0, itens.length - 1);
     lista.innerHTML = itens.length ? itens.map((it, i) => '<div class="palrow' + (i === idx ? " on" : "") + '" data-pal="' + i + '">' +

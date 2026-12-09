@@ -76,7 +76,7 @@ function fxTexto() {
 /* Baixa a cotação das moedas que as contas realmente usam.
    Dois provedores: se o primeiro falhar, tenta o segundo; offline mantém a última. */
 async function fxFetch(silencioso) {
-  const moedas = [...new Set(S.data.accounts.map(accCur))].filter(c => c && c !== "BRL");
+  const moedas = [...new Set(S.data.accounts.map(accCur).concat((S.data.assets || []).map(x => x.currency || "BRL")))].filter(c => c && c !== "BRL");
   if (!moedas.length) { if (!silencioso) toast("Nenhuma conta em moeda estrangeira."); return 0; }
   let rates = null, src = "";
   try {

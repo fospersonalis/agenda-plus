@@ -9,6 +9,16 @@ const accById = id => S.data.accounts.find(a => a.id === id);
 const isCard = a => !!a && a.type === "cartao";
 const cashAccounts = () => S.data.accounts.filter(a => !isCard(a)).sort((a, b) => a.name.localeCompare(b.name));
 const cards = () => S.data.accounts.filter(isCard).sort((a, b) => a.name.localeCompare(b.name));
+/* Saldo em CAIXA = dinheiro do dia a dia. Reservas físicas, papel-moeda,
+   dinheiro em espécie, investimentos e contas em moeda estrangeira ficam fora
+   e entram só no Patrimônio. Cada conta pode forçar sim/não (campo caixa). */
+const FORA_CAIXA = ["reserva", "moeda", "dinheiro", "investimento"];
+function naCaixa(a) {
+  if (!a || isCard(a)) return false;
+  if (a.caixa === "sim") return true;
+  if (a.caixa === "nao") return false;
+  return !FORA_CAIXA.includes(a.type) && (a.currency || "BRL") === "BRL";
+}
 const accName = id => (accById(id) || {}).name || "—";
 
 /* ---- valor efetivo em caixa (previsto × pago, com juros e desconto) ---- */
@@ -61,6 +71,12 @@ function cashMoves(from, to) {
     if (isCard(accById(f.accountId))) return;
     out.push({ date: d, value: signed(f), accId: f.accountId, label: f.desc, real: !!f.paidAt });
   });
+  /* compras, vendas e proventos de investimentos que movimentam uma conta */
+  (S.data.invops || []).forEach(op => {
+    if (!op.accountId || !(+op.cash) || op.date < from || op.date > to) return;
+    const v = (op.kind === "compra" ? -1 : op.kind === "ajuste" ? 0 : 1) * (+op.cash);
+    if (v) out.push({ date: op.date, value: v, accId: op.accountId, label: invOpRotulo(op), real: op.date <= TODAY(), inv: true });
+  });
   allInvoices().forEach(inv => {
     const paid = inv.pay && inv.pay.paidAt;
     const d = paid ? inv.pay.paidAt : inv.dueDate;
@@ -85,17 +101,17 @@ function balanceByAccount(date) {
 }
 /* Saldo total em REAIS: contas em moeda estrangeira entram pela cotação.
    Sem cotação a conta fica de fora do total (ver fxFaltando) em vez de entrar errada. */
-function balanceAt(date) {
+function balanceAt(date, todas) {
   const b = balanceByAccount(date);
   let s = 0;
-  Object.keys(b).forEach(id => { const r = accRate(id); if (r) s += b[id] * r; });
+  Object.keys(b).forEach(id => { if (!todas && !naCaixa(accById(id))) return; const r = accRate(id); if (r) s += b[id] * r; });
   return s;
 }
 function projection(days, comSim) {
   const start = TODAY(), end = addDays(start, days);
   let bal = balanceAt(start);
   const byDate = {};
-  cashMoves(addDays(start, 1), end).forEach(m => { const r = accRate(m.accId); if (r) byDate[m.date] = (byDate[m.date] || 0) + m.value * r; });
+  cashMoves(addDays(start, 1), end).forEach(m => { const ac = accById(m.accId); if (ac && !naCaixa(ac)) return; const r = accRate(m.accId); if (r) byDate[m.date] = (byDate[m.date] || 0) + m.value * r; });
   if (comSim) simMoves(addDays(start, 1), end).forEach(m => { byDate[m.date] = (byDate[m.date] || 0) + m.value; });
   const out = [{ date: start, bal: bal }];
   for (let i = 1; i <= days; i++) { const d = addDays(start, i); bal += (byDate[d] || 0); out.push({ date: d, bal: bal }); }

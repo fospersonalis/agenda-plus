@@ -205,6 +205,20 @@ async function seedDemo() {
     ["Separar documentos da viagem", addDays(t, 10), 1, "Viagem", tripId]
   ];
   for (const k of tks) await dbPut("tasks", { id: uid(), title: k[0], date: k[1], prio: k[2], cat: k[3], tripId: k[4], done: false, notes: "", createdAt: now });
+  /* carteira de exemplo (preços fixos para funcionar sem internet) */
+  const contaInv = (S.data.accounts.find(x => x.type === "corrente") || {}).id || "";
+  const ativos = [["PETR4", "Petrobras PN", "acao", "BRL", 38.4, 1.2, [[100, 31.5], [50, 35.2]]], ["HGLG11", "CSHG Logística", "fii", "BRL", 158.9, -0.3, [[20, 162.0]]],
+    ["IVVB11", "iShares S&P 500", "etf", "BRL", 372.1, 0.8, [[10, 330.0]]], ["AAPL", "Apple", "exterior", "USD", 241.5, 0.6, [[5, 198.0]]],
+    ["BTC", "Bitcoin", "cripto", "BRL", 560000, 2.1, [[0.01, 410000]]], ["TESOURO-IPCA-2035", "Tesouro IPCA+ 2035", "rf", "BRL", 0, 0, [[1, 5000]]]];
+  for (const x of ativos) {
+    if (S.data.assets.some(a => a.ticker === x[0])) continue;
+    const id = uid();
+    await dbPut("assets", { id: id, ticker: x[0], name: x[1], cls: x[2], currency: x[3], price: x[4], chg: x[5], priceAt: x[4] ? new Date().toISOString() : "", src: x[4] ? "" : "manual",
+      manualPrice: x[4] ? 0 : 5420, cgId: x[2] === "cripto" ? "bitcoin" : "", createdAt: now });
+    let d = addDays(t, -200);
+    for (const c of x[6]) { await dbPut("invops", { id: uid(), assetId: id, kind: "compra", date: d, qty: c[0], price: c[1], fees: 0, amount: 0, accountId: "", cash: 0, notes: "", createdAt: now }); d = addDays(d, 60); }
+    if (x[2] === "fii") await dbPut("invops", { id: uid(), assetId: id, kind: "provento", date: addDays(t, -20), qty: 0, price: 0, fees: 0, amount: 22, accountId: contaInv, cash: 22, notes: "", createdAt: now });
+  }
   await loadAll(); await migrateCats(); await runRecurrences();
   closeModal(); render(); toast("Dados de exemplo carregados.");
 }

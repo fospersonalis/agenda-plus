@@ -293,7 +293,7 @@ async function saveForm(fd, type, id) {
     const base = {
       name: g("name"), type: g("type") || "corrente", opening: Math.round((+g("opening") || 0) * 100) / 100,
       openingDate: g("openingDate") || TODAY(), notes: g("notes"),
-      currency: g("currency") || "BRL", icon: g("icon") || "", img: g("img") || "", color: g("color") || "", fxRate: +g("fxRate") || 0,
+      currency: g("currency") || "BRL", icon: g("icon") || "", img: g("img") || "", caixa: g("caixa") || "", color: g("color") || "", fxRate: +g("fxRate") || 0,
       closeDay: +g("closeDay") || 28, dueDay: +g("dueDay") || 5, limit: +g("limit") || 0, payAccountId: g("payAccountId")
     };
     if (!base.name) return toast("Informe o nome da conta.");

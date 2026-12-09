@@ -22,9 +22,9 @@ function finFiltered() {
   }).sort((a, b) => a.due.localeCompare(b.due));
 }
 function viewFinance() {
-  const tabs = [["lanc", "📋 Lançamentos"], ["orcamento", "🎯 Orçamento"], ["recorrentes", "🔁 Recorrentes"], ["metas", "🐷 Metas"], ["contas", "🏦 Contas e cartões"]];
+  const tabs = [["lanc", "📋 Lançamentos"], ["orcamento", "🎯 Orçamento"], ["recorrentes", "🔁 Recorrentes"], ["metas", "🐷 Metas"], ["contas", "🏦 Contas e cartões"], ["invest", "📈 Investimentos"]];
   let h = '<div class="subtabs">' + tabs.map(t => '<button class="' + (S.fin.tab === t[0] ? "on" : "") + '" data-ftab="' + t[0] + '">' + t[1] + "</button>").join("") + "</div>";
-  const map = { lanc: viewLancamentos, orcamento: viewBudget, recorrentes: viewRecur, metas: viewGoals, contas: viewAccounts };
+  const map = { lanc: viewLancamentos, orcamento: viewBudget, recorrentes: viewRecur, metas: viewGoals, contas: viewAccounts, invest: viewInvest };
   return h + (map[S.fin.tab] || viewLancamentos)();
 }
 function viewLancamentos() {
@@ -42,7 +42,7 @@ function viewLancamentos() {
   const mesAtualF = monthKey(S.anchor), fechado = isClosed(mesAtualF + "-01");
   const juros = list.reduce((a, f) => a + Math.max(0, extraCost(f)), 0);
   let h = alertBar() + backupBar() + '<div class="stats">' +
-    stat("Saldo em caixa hoje", money(saldoHoje), saldoHoje >= 0 ? "pos" : "neg", "◎") +
+    stat("Saldo em caixa hoje", money(saldoHoje), saldoHoje >= 0 ? "pos" : "neg", "◎") + statPatrimonio() +
     stat("Entradas previstas", money(inn), "pos", "↑") +
     stat("Saídas previstas", money(out), "neg", "↓") +
     stat("Saldo previsto", money(prev), prev >= 0 ? "pos" : "neg", "Σ") +

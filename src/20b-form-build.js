@@ -140,6 +140,9 @@ function openForm(type, id, presets) {
       fld('<span id="openlab">Saldo inicial</span>', '<input type="number" name="opening" step="0.01" value="' + (o.opening != null ? o.opening : 0) + '">') + "</div>";
     body += '<div class="g2">' + fld("Saldo inicial vale a partir de", '<input type="date" name="openingDate" value="' + (o.openingDate || TODAY()) + '">') +
       fld("Cor do ícone", '<input type="color" name="color" value="' + esc(cor) + '">') + "</div>";
+    if (!ehCartao) body += fld("Entra no saldo em caixa?", '<select name="caixa">' +
+      [["", "Automático pelo tipo e moeda"], ["sim", "Sim, conta como caixa"], ["nao", "Não, só no patrimônio"]].map(x => '<option value="' + x[0] + '"' + ((o.caixa || "") === x[0] ? " selected" : "") + ">" + x[1] + "</option>").join("") + "</select>") +
+      '<div class="hint" style="margin-top:-6px">No automático, reserva física, dinheiro em espécie, papel-moeda, investimentos e contas em moeda estrangeira ficam fora do caixa e contam só no Patrimônio.</div>';
     body += '<div class="f"><label>Ícone</label><input type="hidden" name="icon" value="' + esc(ico) + '">' +
       '<div class="iconpick" id="iconpick">' + ICON_CHOICES.map(x => '<button type="button" data-ico="' + x + '" class="' + (x === ico ? "on" : "") + '">' + x + "</button>").join("") + "</div>" +
       '<input type="hidden" name="img" value="' + esc(o.img || "") + '"><div class="imgpick" style="--ac:' + esc(cor) + '">' +

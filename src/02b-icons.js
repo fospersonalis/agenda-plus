@@ -56,6 +56,7 @@ const ICON_PATHS = {
   printer: '<path d="M7 8V3h10v5M7 17H4.5A1.5 1.5 0 0 1 3 15.5v-6A1.5 1.5 0 0 1 4.5 8h15A1.5 1.5 0 0 1 21 9.5v6a1.5 1.5 0 0 1-1.5 1.5H17"/><path d="M7 14h10v7H7z"/>',
   clock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2.5h4"/>',
   pencil: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+  key: '<circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M16.5 6.5l2.5 2.5M14 9l2 2"/>',
   cart: '<path d="M3 4h2.5l2.2 11h10.8l2-8H6.4"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/>'
 };
 
@@ -78,7 +79,7 @@ const EMOJI_ICON = {
   "🔍": "search", "🔎": "search", "🔔": "bell", "📁": "folder", "📂": "folder",
   "🧱": "blocks", "📌": "pin", "📍": "pin", "🪙": "coin", "🔜": "arrow",
   "🤝": "users", "☁": "cloud", "📲": "phone", "🛟": "lifebuoy", "🖨": "printer",
-  "⏱": "clock", "✎": "pencil", "🛒": "cart"
+  "⏱": "clock", "✎": "pencil", "🛒": "cart", "🔑": "key"
 };
 const EMOJI_RE = new RegExp("(" + Object.keys(EMOJI_ICON).sort((a, b) => b.length - a.length).join("|") + ")\\uFE0F?", "gu");
 const SVGNS = "http://www.w3.org/2000/svg";

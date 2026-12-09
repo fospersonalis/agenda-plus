@@ -2,6 +2,38 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [6.3.0] — Investimentos e Patrimônio
+
+### Adicionado
+- **Finanças → Investimentos** (`src/11c-investments.js`): ações, FIIs, BDRs e
+  ETFs da B3, ações/ETFs no exterior, criptomoedas, fundos, renda fixa e outros.
+  Operações de compra, venda, proventos e ajuste; o app calcula quantidade,
+  preço médio, resultado (aberto e realizado), proventos dos últimos 12 meses,
+  variação do dia e a alocação por classe.
+- **Cotações automáticas sem servidor**: CoinGecko (cripto, sem chave), brapi
+  (B3, token grátis) e Finnhub (exterior, chave grátis), com preço manual de
+  reserva. Chaves ficam só no aparelho ("Fontes de cotação").
+- **$ticker**: na busca ("$hglg") e no "+" ("$petr4 100 32,50",
+  "$petr4 venda 50 40", "$hglg11 provento 85,20") — abre a operação preenchida.
+- Uma operação pode **movimentar uma conta** (sai/entra dinheiro), sem virar
+  despesa ou receita nos relatórios.
+- **Card Patrimônio líquido** (caixa + fora do caixa + investimentos − faturas
+  em aberto), com a composição ao tocar.
+
+### Mudou
+- **Saldo em caixa** agora soma só o dinheiro do dia a dia. Reserva física,
+  dinheiro em espécie, papel-moeda, investimentos e contas em moeda estrangeira
+  ficam fora do caixa (e entram no Patrimônio). Cada conta pode forçar
+  "Entra no saldo em caixa?". A projeção de caixa segue a mesma regra.
+- Contas e cartões separa "Contas no caixa" de "Fora do caixa".
+- Banco local versão 6 (stores `assets` e `invops`, com lixeira).
+
+### Corrigido
+- `build.mjs` usava `replace()` com texto: código contendo `$'` era corrompido
+  ao montar o index.html.
+- Elementos com `hidden` dentro de grades agora somem de fato; paleta de
+  comandos quebra linha no celular.
+
 ## [6.2.0] — Paleta nova, ícones próprios e imagem nas contas
 
 ### Adicionado

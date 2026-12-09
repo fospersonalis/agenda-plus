@@ -49,7 +49,7 @@ const perto = (a, b, msg, tol = 0.01) => ok(Math.abs(a - b) <= tol, `${msg} (esp
 teste("boot: app sobe, IndexedDB abre e migrações rodam", async (p) => {
   const r = await p.evaluate(() => ({ backend: BACKEND, ver: DB_VER, cats: S.data.cats.length, contas: S.data.accounts.length }));
   igual(r.backend, "idb", "usa IndexedDB quando servido por http");
-  igual(r.ver, 5, "versão do banco");
+  igual(r.ver, 6, "versão do banco");
   ok(r.cats > 40, "categorias padrão criadas: " + r.cats);
   ok(r.contas >= 1, "ao menos uma conta criada na migração");
 });
@@ -90,7 +90,7 @@ teste("caixa: saldo de hoje e neutralidade da transferência", async (p) => {
     await dbDel("finance", "t-transf"); await loadAll();
     return { antes, dDe: b1[de.id] - b0[de.id], dPara: b1[para.id] - b0[para.id], dTotal: balanceAt(TODAY()) - antes, receita: st.inn, despesaOutros: realizadoCat("Outros", monthKey(TODAY()), true) };
   });
-  perto(r.antes, 28820, "saldo em caixa hoje");
+  perto(r.antes, 28500, "saldo em caixa hoje (dinheiro em espécie fica fora do caixa)");
   perto(r.dDe, -1000, "debita a origem"); perto(r.dPara, 1000, "credita o destino");
   perto(r.dTotal, 0, "não muda o total"); perto(r.despesaOutros, 0, "não vira despesa");
 });
@@ -674,23 +674,23 @@ teste("fallback: sem IndexedDB o app usa localStorage e persiste", async (p, ctx
 
 teste("conta em moeda estrangeira: cotação entra no saldo em reais", async (p) => {
   const r = await p.evaluate(async () => {
-    const antes = balanceAt(TODAY());
+    const antes = balanceAt(TODAY(), true);
     await dbPut("accounts", {
       id: "t-usd", name: "Currency", type: "moeda", currency: "USD", icon: "💱", color: "#13a06a",
       opening: 200, openingDate: TODAY(), fxRate: 0, closeDay: 0, dueDay: 0, limit: 0, payAccountId: "", notes: ""
     });
     await loadAll();
-    const semCotacao = { total: balanceAt(TODAY()), falta: fxFaltando() };
+    const semCotacao = { total: balanceAt(TODAY(), true), falta: fxFaltando() };
     /* cotação baixada tem prioridade sobre a manual */
     FX = { rates: { USD: 5 }, at: new Date().toISOString(), src: "teste" };
-    const comCotacao = balanceAt(TODAY());
+    const comCotacao = balanceAt(TODAY(), true);
     const texto = moneyC(200, "USD");
     FX = { rates: {}, at: "", src: "" };
     await dbPut("accounts", Object.assign({}, accById("t-usd"), { fxRate: 4 }));
     await loadAll();
-    const comManual = balanceAt(TODAY());
+    const comManual = balanceAt(TODAY(), true);
     await dbDelHard("accounts", "t-usd"); await loadAll();
-    return { antes, semCotacao, comCotacao, comManual, texto, fim: balanceAt(TODAY()) };
+    return { antes, semCotacao, comCotacao, comManual, texto, fim: balanceAt(TODAY(), true) };
   });
   igual(r.semCotacao.falta, ["USD"], "sem cotação a moeda é apontada como faltante");
   perto(r.semCotacao.total, r.antes, "sem cotação a conta fica fora do total, não entra errada");
@@ -840,6 +840,38 @@ teste("transferência pela tela: formulário grava e não vira despesa", async (
   perto(r.saiu, -250, "debita a origem"); perto(r.entrou, 250, "credita o destino");
 });
 
+
+teste("investimentos: preço médio, venda, proventos, caixa e patrimônio", async (p) => {
+  const r = await p.evaluate(async () => {
+    const cc = cashAccounts().find((a) => a.type === "corrente");
+    const caixa0 = balanceAt(TODAY());
+    const pat0 = patrimonio().total;
+    await dbPut("assets", { id: "t-a", ticker: "TSTE3", name: "Teste", cls: "acao", currency: "BRL", src: "manual", manualPrice: 12, price: 0 });
+    const op = (id, kind, date, qty, price, extra) => dbPut("invops", Object.assign({ id, createdAt: "2000-01-01T00:00:0" + id.slice(2) + "Z", assetId: "t-a", kind, date: TODAY(), qty, price, fees: 0, amount: 0, accountId: "", cash: 0, notes: "" }, extra || {}));
+    await op("t-1", "compra", addDays(TODAY(), -3), 100, 10, { fees: 10, accountId: cc.id, cash: 1010 });
+    await op("t-2", "compra", addDays(TODAY(), -2), 100, 12);
+    await op("t-3", "venda", addDays(TODAY(), -1), 50, 15, { accountId: cc.id, cash: 750 });
+    await op("t-4", "provento", TODAY(), 0, 0, { amount: 30, accountId: cc.id, cash: 30 });
+    await loadAll();
+    const ps = posicao(assetById("t-a"));
+    const res = { qtd: ps.qtd, pm: ps.pm, realizado: ps.realizado, valor: ps.valor, prov: ps.proventos,
+      dCaixa: balanceAt(TODAY()) - caixa0, dPat: patrimonio().total - pat0,
+      quick: parseInvQuick("$tste3 venda 10 a 13,50"), prov: parseInvQuick("$hglg11 provento 85,20"), cls: [adivinhaClasse("HGLG11"), adivinhaClasse("AAPL34"), adivinhaClasse("BTC"), adivinhaClasse("AAPL"), adivinhaClasse("PETR4")] };
+    for (const id of ["t-1", "t-2", "t-3", "t-4"]) await dbDelHard("invops", id);
+    await dbDelHard("assets", "t-a"); await loadAll();
+    return res;
+  });
+  perto(r.qtd, 150, "quantidade depois da venda");
+  perto(r.pm, 11.05, "preço médio com taxa (2210/200), mantido na venda");
+  perto(r.realizado, 50 * 15 - 50 * 11.05, "resultado realizado da venda");
+  perto(r.valor, 150 * 12, "valor pelo preço manual");
+  perto(r.dCaixa, -1010 + 750 + 30, "operações com conta movimentam o caixa");
+  perto(r.dPat, -1010 + 750 + 30 + 150 * 12, "patrimônio soma a posição");
+  igual(r.quick.kind + " " + r.quick.ticker + " " + r.quick.qty + " " + r.quick.price, "venda TSTE3 10 13.5", "$ticker na entrada rápida");
+  perto(r.prov.amount, 85.2, "provento pela entrada rápida");
+  igual(r.cls.join(","), "fii,bdr,cripto,exterior,acao", "classe pelo ticker");
+});
+
 /* ============================ RUNNER ============================ */
 const { srv, url } = await servidor();
 /* Em máquinas onde o Chromium do Playwright já está instalado, basta launch().
@@ -847,6 +879,8 @@ const { srv, url } = await servidor();
 const exe = process.env.PLAYWRIGHT_CHROMIUM || (existsSync("/opt/pw-browsers/chromium") ? "/opt/pw-browsers/chromium" : null);
 const browser = await chromium.launch(exe ? { executablePath: exe } : {});
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 950 } });
+/* Sem internet nos testes: APIs externas (cotações) respondem vazio, sem erro no console. */
+await ctx.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: "{}" }));
 const page = await ctx.newPage();
 const erros = [];
 page.on("pageerror", (e) => erros.push("pageerror: " + e.message));
