@@ -2,6 +2,14 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [6.3.2] — Ícone novo chega ao app instalado
+
+### Corrigido
+- O manifest passa a apontar para os arquivos `icons/*.png?v=2` em vez de
+  ícones embutidos (data:). Desde o Chrome 144 o ícone de um app instalado só é
+  trocado quando o endereço do ícone muda; a troca de endereço faz o Android
+  oferecer a atualização do ícone (azul → Green Tea).
+
 ## [6.3.1] — Cabeçalho no celular e barra de baixo
 
 ### Mudou
