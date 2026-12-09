@@ -856,7 +856,7 @@ teste("investimentos: preço médio, venda, proventos, caixa e patrimônio", asy
     const ps = posicao(assetById("t-a"));
     const res = { qtd: ps.qtd, pm: ps.pm, realizado: ps.realizado, valor: ps.valor, prov: ps.proventos,
       dCaixa: balanceAt(TODAY()) - caixa0, dPat: patrimonio().total - pat0,
-      quick: parseInvQuick("$tste3 venda 10 a 13,50"), prov: parseInvQuick("$hglg11 provento 85,20"), cls: [adivinhaClasse("HGLG11"), adivinhaClasse("AAPL34"), adivinhaClasse("BTC"), adivinhaClasse("AAPL"), adivinhaClasse("PETR4")] };
+      quick: parseInvQuick("$tste3 venda 10 a 13,50"), provQ: parseInvQuick("$hglg11 provento 85,20"), cls: [adivinhaClasse("HGLG11"), adivinhaClasse("AAPL34"), adivinhaClasse("BTC"), adivinhaClasse("AAPL"), adivinhaClasse("PETR4")] };
     for (const id of ["t-1", "t-2", "t-3", "t-4"]) await dbDelHard("invops", id);
     await dbDelHard("assets", "t-a"); await loadAll();
     return res;
@@ -865,10 +865,11 @@ teste("investimentos: preço médio, venda, proventos, caixa e patrimônio", asy
   perto(r.pm, 11.05, "preço médio com taxa (2210/200), mantido na venda");
   perto(r.realizado, 50 * 15 - 50 * 11.05, "resultado realizado da venda");
   perto(r.valor, 150 * 12, "valor pelo preço manual");
+  perto(r.prov, 30, "proventos somados");
   perto(r.dCaixa, -1010 + 750 + 30, "operações com conta movimentam o caixa");
   perto(r.dPat, -1010 + 750 + 30 + 150 * 12, "patrimônio soma a posição");
   igual(r.quick.kind + " " + r.quick.ticker + " " + r.quick.qty + " " + r.quick.price, "venda TSTE3 10 13.5", "$ticker na entrada rápida");
-  perto(r.prov.amount, 85.2, "provento pela entrada rápida");
+  perto(r.provQ.amount, 85.2, "provento pela entrada rápida");
   igual(r.cls.join(","), "fii,bdr,cripto,exterior,acao", "classe pelo ticker");
 });
 
